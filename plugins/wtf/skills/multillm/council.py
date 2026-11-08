@@ -1,54 +1,38 @@
 #!/usr/bin/env python3
-"""
-Multi-LLM Deliberation — self-contained, no backend needed.
-Calls OpenRouter API directly for a 3-stage consensus process.
-
-Stage 1: Diverge — 5 models answer independently
-Stage 2: Rank   — each model ranks the other responses
-Stage 3: Synthesize — best synthesizer creates consensus
-"""
-
+"""Offline-testable, resumable multi-model deliberation over an HTTP gateway."""
+import argparse
 import json
+import math
 import os
+import pathlib
 import sys
 import time
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from types import SimpleNamespace
 
-# Two ways to reach OpenRouter:
-#   - through an OpenAI-compatible gateway: set AI_GATEWAY_OPENROUTER_URL and MULTILLM_GATEWAY_TOKEN
-#   - directly: set OPENROUTER_API_KEY
-# The gateway wins when both of its vars are present. Each var is read from the
-# environment first, then from ~/.env.shared.
-def _load_env_shared() -> dict:
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from council_transport import CouncilError, classify_error, earliest_retry, request
+from council_state import atomic_write, fresh, load, save, valid_ranking, scores_for
+from council_completion import complete
+from council_lock import LOCK_NAME, run_lock
+
+
+def _load_env_shared():
     found = {}
-    envfile = os.path.expanduser("~/.env.shared")
-    if os.path.isfile(envfile):
-        with open(envfile) as f:
-            for line in f:
-                key, sep, value = line.strip().removeprefix("export ").partition("=")
-                if sep and key in ("AI_GATEWAY_OPENROUTER_URL", "MULTILLM_GATEWAY_TOKEN", "OPENROUTER_API_KEY"):
-                    found.setdefault(key, value.strip().strip("'\""))
+    envfile = pathlib.Path.home() / ".env.shared"
+    if envfile.is_file():
+        for line in envfile.read_text().splitlines():
+            key, sep, value = line.strip().removeprefix("export ").partition("=")
+            if sep and key in ("AI_GATEWAY_OPENROUTER_URL", "MULTILLM_GATEWAY_TOKEN", "OPENROUTER_API_KEY"):
+                found.setdefault(key, value.strip().strip("'\""))
     return found
 
 
 _shared = _load_env_shared()
-
-
-def _setting(key: str) -> str:
-    return os.environ.get(key) or _shared.get(key, "")
-
-
-GATEWAY_URL = _setting("AI_GATEWAY_OPENROUTER_URL")
-GATEWAY_TOKEN = _setting("MULTILLM_GATEWAY_TOKEN")
-if GATEWAY_URL and GATEWAY_TOKEN:
-    API_URL = GATEWAY_URL.rstrip("/") + "/chat/completions"
-    API_KEY = GATEWAY_TOKEN
-else:
-    API_URL = "https://openrouter.ai/api/v1/chat/completions"
-    API_KEY = _setting("OPENROUTER_API_KEY")
-
+GATEWAY_URL = os.environ.get("AI_GATEWAY_OPENROUTER_URL") or _shared.get("AI_GATEWAY_OPENROUTER_URL", "")
+GATEWAY_TOKEN = os.environ.get("MULTILLM_GATEWAY_TOKEN") or _shared.get("MULTILLM_GATEWAY_TOKEN", "")
+API_URL = GATEWAY_URL.rstrip("/") + "/chat/completions" if GATEWAY_URL and GATEWAY_TOKEN else "https://openrouter.ai/api/v1/chat/completions"
+API_KEY = GATEWAY_TOKEN if GATEWAY_URL and GATEWAY_TOKEN else os.environ.get("OPENROUTER_API_KEY") or _shared.get("OPENROUTER_API_KEY", "")
 MODELS = {
     "gemini-lite": "google/gemini-3.1-flash-lite",
     "gpt": "openai/gpt-4.1-mini",
@@ -56,393 +40,237 @@ MODELS = {
     "mistral": "mistralai/mistral-small-3.1-24b-instruct",
     "llama": "meta-llama/llama-3.3-70b-instruct",
 }
-
 SYNTHESIZER = "google/gemini-3-flash-preview"
+DEFAULT_MIN_MODELS = 3
+RETRY_DELAYS = [2, 6]
+RETRYABLE_KINDS = {"rate_limit", "upstream", "network"}
+FATAL_KINDS = {"auth", "credits", "budget"}
 
 
-def emit_progress(event: str, **data):
-    """Emit a structured progress event to stderr as a single-line JSON object.
-    Wrappers that want to stream progress (e.g. an SSE bridge or TUI) can parse
-    stderr line-by-line; everyone else can ignore it."""
+def emit_progress(event, **data):
     print(json.dumps({"event": event, **data}), file=sys.stderr, flush=True)
 
 
-def chat(model: str, messages: list[dict], temperature: float = 0.7) -> dict:
-    """Single OpenRouter chat completion. Returns {content, usage, model}."""
-    payload = json.dumps({
-        "model": model,
-        "messages": messages,
-        "temperature": temperature,
-        "max_tokens": 2048,
-    }).encode()
-    req = urllib.request.Request(
-        API_URL,
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {API_KEY}",
-            "Content-Type": "application/json",
-            # Cloudflare-fronted gateways can ban Python-urllib's default UA (error 1010).
-            "User-Agent": "wtf-multi-llm/1.0",
-            "HTTP-Referer": "https://github.com/We-The-Flywheel/skills",
-            "X-Title": "multi-llm",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            data = json.loads(resp.read())
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="replace")
-        if e.code == 402:
-            print(f"\nERROR: OpenRouter has no credits remaining.", file=sys.stderr)
-            print(f"Top up at https://openrouter.ai/settings/credits", file=sys.stderr)
-            sys.exit(2)
-        elif e.code == 401:
-            print(f"\nERROR: OpenRouter API key is invalid or expired.", file=sys.stderr)
-            sys.exit(2)
+def _chat_once(model, messages, temperature, max_tokens):
+    return request(API_URL, API_KEY, model, messages, temperature, max_tokens)
+
+
+def chat(model, messages, temperature=0.7, max_tokens=2048):
+    usage = {"prompt_tokens": 0, "completion_tokens": 0}
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            result = _chat_once(model, messages, temperature, max_tokens)
+            result["usage"] = {key: usage[key] + result["usage"][key] for key in usage}
+            return result
+        except CouncilError as error:
+            usage = {key: usage[key] + error.usage[key] for key in usage}
+            if error.kind not in RETRYABLE_KINDS or attempt == len(RETRY_DELAYS):
+                error.usage = usage
+                raise
+            time.sleep(RETRY_DELAYS[attempt])
+    raise AssertionError("unreachable")
+
+
+def result_entry(name, model, result=None, error=None):
+    usage = result["usage"] if result else error.usage
+    entry = {"name": name, "modelId": model, "status": "success" if result else "error",
+             "inputTokens": usage["prompt_tokens"], "outputTokens": usage["completion_tokens"]}
+    if error:
+        entry.update(error=error.short(), errorClass=error.kind, retryAfter=error.retry_after)
+    return entry
+
+
+def preflight(models, on_result=None):
+    """Sequential tiny probes stop new spend immediately on a key-wide failure."""
+    live, results, fatal = {}, [], None
+    for name, model in models.items():
+        if fatal:
+            entry = {"name": name, "modelId": model, "status": "skipped", "errorClass": "not_run",
+                     "error": "Not probed after key-wide " + fatal.kind, "retryAfter": fatal.retry_after,
+                     "inputTokens": 0, "outputTokens": 0}
         else:
-            # Non-fatal: raise so caller can skip this model
-            raise RuntimeError(f"OpenRouter HTTP {e.code} for {model}: {body[:200]}")
-    if "choices" not in data or not data["choices"]:
-        raise RuntimeError(f"Unexpected response from {model}: {json.dumps(data)[:300]}")
-    content = data["choices"][0]["message"].get("content")
-    if not content:
-        raise RuntimeError(f"Null/empty content from {model}")
-    usage = data.get("usage", {})
-    return {
-        "content": content,
-        "usage": {
-            "prompt_tokens": usage.get("prompt_tokens", 0),
-            "completion_tokens": usage.get("completion_tokens", 0),
-        },
-        "model": model,
-    }
+            try:
+                result = chat(model, [{"role": "user", "content": "ping"}], temperature=0, max_tokens=1)
+                live[name] = model
+                entry = result_entry(name, model, result=result)
+            except CouncilError as error:
+                entry = result_entry(name, model, error=error)
+                if error.kind in FATAL_KINDS:
+                    fatal = error
+        results.append(entry)
+        emit_progress("model_done", stage="preflight", model=name, status=entry["status"])
+        if on_result:
+            on_result(entry)
+    return live, results
 
 
-def stage1_diverge(question: str, temperature: float = 0.7) -> tuple[dict[str, str], list[dict]]:
-    """All models answer the question independently in parallel.
-    Returns (responses dict, model_results list)."""
-    prompt = [{"role": "user", "content": question}]
-    results = {}
-    model_results = []
-
-    def ask(name: str, model: str) -> tuple[str, dict]:
-        return name, chat(model, prompt, temperature=temperature)
-
-    with ThreadPoolExecutor(max_workers=len(MODELS)) as pool:
-        futures = {pool.submit(ask, n, m): n for n, m in MODELS.items()}
+def stage1_diverge(question, models, temperature=0.7, saved=None, on_result=None):
+    responses, entries = dict(saved or {}), []
+    pending = {n: m for n, m in models.items() if n not in responses}
+    with ThreadPoolExecutor(max_workers=len(pending) or 1) as pool:
+        futures = {pool.submit(chat, model, [{"role": "user", "content": question}], temperature): name for name, model in pending.items()}
         for future in as_completed(futures):
-            model_name = futures[future]
+            name = futures[future]
             try:
-                name, result = future.result()
-                results[name] = result["content"]
-                model_results.append({
-                    "name": name,
-                    "modelId": MODELS[name],
-                    "status": "success",
-                    "inputTokens": result["usage"]["prompt_tokens"],
-                    "outputTokens": result["usage"]["completion_tokens"],
-                })
-                emit_progress("model_done", stage="diverge", model=name, status="success")
-            except Exception as e:
-                print(f"\n  ⚠ {model_name} failed: {e}", file=sys.stderr)
-                model_results.append({
-                    "name": model_name,
-                    "modelId": MODELS[model_name],
-                    "status": "error",
-                    "error": str(e),
-                    "inputTokens": 0,
-                    "outputTokens": 0,
-                })
-                emit_progress("model_done", stage="diverge", model=model_name, status="error")
-    if not results:
-        print("\nERROR: All models failed.", file=sys.stderr)
-        sys.exit(2)
-    return results, model_results
+                result = future.result()
+                responses[name] = result["content"]
+                entry = result_entry(name, models[name], result=result)
+            except CouncilError as error:
+                entry = result_entry(name, models[name], error=error)
+            entries.append(entry)
+            emit_progress("model_done", stage="diverge", model=name, status=entry["status"])
+            if on_result:
+                on_result(responses, entry)
+    return responses, entries
 
 
-def stage2_rank(question: str, responses: dict[str, str]) -> tuple[dict[str, list], list[dict]]:
-    """Each model ranks the anonymous responses. Returns (rankings, model_results)."""
-    # Build anonymous response list
-    labels = list(responses.keys())
-    response_block = "\n\n".join(
-        f"--- Response {chr(65 + i)} ---\n{responses[name]}"
-        for i, name in enumerate(labels)
-    )
+def parse_ranking(raw, count):
+    candidates = [raw.strip()]
+    start, end = raw.find("["), raw.rfind("]")
+    if 0 <= start < end:
+        candidates.append(raw[start:end + 1])
+    for candidate in candidates:
+        try:
+            ranking = json.loads(candidate)
+            if valid_ranking(ranking, count):
+                return ranking
+        except ValueError:
+            pass
+    raise CouncilError("malformed", "Ranking must be an exact permutation of the response labels.")
 
-    ranking_prompt = f"""You are evaluating responses to this question:
 
-"{question}"
+def stage2_rank(question, responses, saved=None, labels=None, on_result=None):
+    labels = labels or [name for name in MODELS if name in responses]
+    block = "\n\n".join(f"--- Response {chr(65+i)} ---\n{responses[name]}" for i, name in enumerate(labels))
+    expected = json.dumps([chr(65+i) for i in range(len(labels))])
+    prompt = f'You are evaluating responses to this question:\n{question}\n\n{block}\n\nRank these responses from best to worst by accuracy, completeness, clarity and usefulness. Reply only with a JSON permutation of these labels: {expected}'
+    rankings, entries = dict(saved or {}), []
 
-Here are the responses:
+    def rank(name):
+        result = chat(MODELS[name], [{"role": "user", "content": prompt}], temperature=0.3)
+        try:
+            return parse_ranking(result["content"], len(labels)), result
+        except CouncilError as error:
+            error.usage = result["usage"]
+            raise
 
-{response_block}
-
-Rank these responses from best to worst. Consider accuracy, completeness, clarity, and usefulness.
-Reply with ONLY a JSON array of letters in order from best to worst, e.g. ["B", "A", "D", "C"]"""
-
-    rankings = {}
-    model_results = []
-
-    def rank(name: str, model: str) -> tuple[str, list, dict]:
-        result = chat(model, [{"role": "user", "content": ranking_prompt}], temperature=0.3)
-        raw = result["content"] or ""
-        usage = result["usage"]
-        def _valid_ranking(parsed: list) -> bool:
-            return isinstance(parsed, list) and all(isinstance(x, str) for x in parsed)
-
-        # Extract JSON array from response
-        for line in raw.splitlines():
-            line = line.strip()
-            if line.startswith("["):
-                try:
-                    parsed = json.loads(line)
-                    if _valid_ranking(parsed):
-                        return name, parsed, usage
-                except json.JSONDecodeError:
-                    pass
-        # Fallback: try to find array anywhere in response
-        start = raw.find("[")
-        end = raw.rfind("]")
-        if start >= 0 and end > start:
-            try:
-                parsed = json.loads(raw[start:end + 1])
-                if _valid_ranking(parsed):
-                    return name, parsed, usage
-            except json.JSONDecodeError:
-                pass
-        return name, [chr(65 + i) for i in range(len(responses))], usage  # fallback
-
-    # Only use models that succeeded in stage 1
-    rank_models = {n: m for n, m in MODELS.items() if n in responses}
-    with ThreadPoolExecutor(max_workers=len(MODELS)) as pool:
-        futures = {pool.submit(rank, n, m): n for n, m in rank_models.items()}
+    with ThreadPoolExecutor(max_workers=len(labels) or 1) as pool:
+        futures = {pool.submit(rank, name): name for name in labels if name not in rankings}
         for future in as_completed(futures):
-            model_name = futures[future]
+            name = futures[future]
             try:
-                name, ranking, usage = future.result()
+                ranking, result = future.result()
                 rankings[name] = ranking
-                model_results.append({
-                    "name": name,
-                    "modelId": MODELS[name],
-                    "status": "success",
-                    "inputTokens": usage["prompt_tokens"],
-                    "outputTokens": usage["completion_tokens"],
-                })
-                emit_progress("model_done", stage="rank", model=name, status="success")
-            except Exception as e:
-                print(f"\n  ⚠ {model_name} ranking failed: {e}", file=sys.stderr)
-                model_results.append({
-                    "name": model_name,
-                    "modelId": MODELS[model_name],
-                    "status": "error",
-                    "error": str(e),
-                    "inputTokens": 0,
-                    "outputTokens": 0,
-                })
-                emit_progress("model_done", stage="rank", model=model_name, status="error")
-
-    return rankings, model_results
+                entry = result_entry(name, MODELS[name], result=result)
+            except CouncilError as error:
+                entry = result_entry(name, MODELS[name], error=error)
+            entries.append(entry)
+            emit_progress("model_done", stage="rank", model=name, status=entry["status"])
+            if on_result:
+                on_result(rankings, entry)
+    return rankings, entries
 
 
-def compute_scores(rankings: dict[str, list], labels: list[str]) -> list[tuple[str, float]]:
-    """Aggregate rankings into scores. Lower = better."""
-    scores = {chr(65 + i): [] for i in range(len(labels))}
-    for ranker, ranking in rankings.items():
-        for position, letter in enumerate(ranking):
-            letter = letter.upper()
-            if letter in scores:
-                scores[letter].append(position + 1)
-
-    aggregated = []
-    for i, name in enumerate(labels):
-        letter = chr(65 + i)
-        ranks = scores.get(letter, [])
-        avg = sum(ranks) / len(ranks) if ranks else 99
-        aggregated.append((name, avg))
-    aggregated.sort(key=lambda x: x[1])
-    return aggregated
+def compute_scores(rankings, labels):
+    if not rankings:
+        raise CouncilError("ranking", "No valid peer rankings; synthesis is blocked.")
+    return scores_for(rankings, labels)
 
 
-def stage3_synthesize(question: str, responses: dict[str, str], scored: list[tuple[str, float]]) -> tuple[str, dict]:
-    """Synthesizer creates consensus. Returns (consensus_text, usage_dict)."""
-    ranked_block = "\n\n".join(
-        f"--- {name} (rank #{i+1}, avg score {score:.1f}) ---\n{responses[name]}"
-        for i, (name, score) in enumerate(scored)
-    )
+def stage3_synthesize(question, responses, scored, on_result=None):
+    if not scored:
+        raise CouncilError("ranking", "Synthesis requires actual peer scores.")
+    block = "\n\n".join(f"--- {name} (peer average {score:.2f}) ---\n{responses[name]}" for name, score in scored)
+    prompt = f'You are synthesizing multiple AI perspectives into a single consensus answer.\nQuestion: {question}\n\nResponses ordered by peer ranking (equal averages are ties):\n{block}\n\nLead with the strongest supported points, retain unique valid insights, note disagreements, and provide a clear actionable conclusion. Be concise and do not mention model names.'
+    usage = {"prompt_tokens": 0, "completion_tokens": 0}
+    for index, model in enumerate([SYNTHESIZER, MODELS[scored[0][0]]]):
+        try:
+            result = chat(model, [{"role": "user", "content": prompt}], temperature=0.5)
+            entry = {**result_entry("synthesizer", model, result=result), "content": result["content"]}
+        except CouncilError as error:
+            entry = result_entry("synthesizer", model, error=error)
+            if on_result:
+                on_result(entry)
+            usage = {k: usage[k] + error.usage[k] for k in usage}
+            if error.kind in FATAL_KINDS or index == 1:
+                raise
+            continue
+        if on_result:
+            on_result(entry)
+        usage = {k: usage[k] + result["usage"][k] for k in usage}
+        return result["content"], usage, model, index == 1
+    raise AssertionError("unreachable")
 
-    prompt = f"""You are synthesizing multiple AI perspectives into a single consensus answer.
 
-Question: "{question}"
+def _parse_args(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--temperature", type=float)
+    parser.add_argument("--min-models", type=int)
+    parser.add_argument("--no-preflight", action="store_false", dest="preflight", default=None)
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--out-dir")
+    target.add_argument("--resume")
+    parser.add_argument("--prompt-file")
+    parser.add_argument("question", nargs="*")
+    return vars(parser.parse_args(argv))
 
-Here are the responses, ordered by peer ranking (best first):
 
-{ranked_block}
-
-Create a comprehensive consensus answer that:
-1. Leads with the strongest points from top-ranked responses
-2. Incorporates unique valid insights from all responses
-3. Notes any significant disagreements between models
-4. Provides a clear, actionable conclusion
-
-Be concise but thorough. Do not mention the models by name or that this is a synthesis."""
-
-    result = chat(SYNTHESIZER, [{"role": "user", "content": prompt}], temperature=0.5)
-    return result["content"], result["usage"]
+def prepare_run(opts):
+    question = " ".join(opts["question"]).strip()
+    if opts["prompt_file"]:
+        if question:
+            raise CouncilError("input", "Choose positional text or --prompt-file, not both.")
+        question = pathlib.Path(opts["prompt_file"]).read_text().strip()
+    directory = opts["resume"] or opts["out_dir"]
+    state = load(directory, MODELS, SYNTHESIZER) if opts["resume"] else None
+    defaults = state["binding"]["options"] if state else {"temperature": 0.7, "min_models": DEFAULT_MIN_MODELS, "preflight": True}
+    options = {key: defaults[key] if opts[key] is None else opts[key] for key in defaults}
+    if state:
+        supplied_prompt = bool(opts["question"]) or opts["prompt_file"] is not None
+        if (supplied_prompt and question != state["binding"]["question"]) or options != defaults:
+            raise CouncilError("checkpoint", "Resume input/options differ from the saved request; no provider calls made.")
+        return state, directory
+    if not question:
+        raise CouncilError("input", "Supply a question or --prompt-file.")
+    if not math.isfinite(options["temperature"]) or not 0 <= options["temperature"] <= 2 or not 1 <= options["min_models"] <= len(MODELS):
+        raise CouncilError("input", "Temperature must be 0–2 and quorum 1–5.")
+    if directory and pathlib.Path(directory).exists() and any(p.name != LOCK_NAME for p in pathlib.Path(directory).iterdir()):
+        raise CouncilError("checkpoint", "Output directory is not empty; use --resume or a fresh directory.")
+    state = fresh(question, options, MODELS, SYNTHESIZER, directory)
+    if directory:
+        atomic_write(pathlib.Path(directory) / "prompt.txt", question)
+        save(directory, state)
+    return state, directory
 
 
 def main():
-    if not API_KEY:
-        print("Error: set OPENROUTER_API_KEY, or AI_GATEWAY_OPENROUTER_URL + MULTILLM_GATEWAY_TOKEN", file=sys.stderr)
-        sys.exit(1)
-
-    args = sys.argv[1:]
-    json_mode = "--json" in args
-    if json_mode:
-        args.remove("--json")
-
-    temperature = 0.7
-    if "--temperature" in args:
-        idx = args.index("--temperature")
-        try:
-            temperature = float(args[idx + 1])
-        except (IndexError, ValueError):
-            print("Error: --temperature requires a numeric value", file=sys.stderr)
-            sys.exit(1)
-        del args[idx:idx + 2]
-
-    question = " ".join(args) if args else ""
-    if not question:
-        print("Usage: council.py [--json] [--temperature 0.7] <question>", file=sys.stderr)
-        sys.exit(1)
-
-    total_start = time.time()
-
-    if not json_mode:
-        print(f"\n{'='*60}")
-        print(f"  Multi-LLM Deliberation")
-        print(f"  Question: {question}")
-        print(f"{'='*60}\n")
-
-    # Stage 1
-    emit_progress("stage_start", stage="diverge", models=list(MODELS.keys()))
-    if not json_mode:
-        print("Stage 1: Diverge (5 models answering independently)...")
-    s1_start = time.time()
-    responses, s1_models = stage1_diverge(question, temperature=temperature)
-    s1_duration = int((time.time() - s1_start) * 1000)
-    emit_progress("stage_done", stage="diverge", duration_ms=s1_duration)
-    labels = list(responses.keys())
-
-    if not json_mode:
-        for name, resp in responses.items():
-            model_id = MODELS[name].split("/")[-1]
-            print(f"\n--- {model_id} ---")
-            print(resp.strip())
-
-    # Stage 2
-    emit_progress("stage_start", stage="rank", models=list(responses.keys()))
-    if not json_mode:
-        print(f"\n{'─'*60}")
-        print("Stage 2: Rank (models peer-review anonymously)...")
-    s2_start = time.time()
-    rankings, s2_models = stage2_rank(question, responses)
-    s2_duration = int((time.time() - s2_start) * 1000)
-    emit_progress("stage_done", stage="rank", duration_ms=s2_duration)
-    scored = compute_scores(rankings, labels)
-
-    if not json_mode:
-        print("\nPeer Rankings:")
-        for i, (name, avg) in enumerate(scored, 1):
-            model_id = MODELS[name].split("/")[-1]
-            print(f"  {i}. {model_id} (avg rank: {avg:.1f})")
-
-    # Stage 3
-    emit_progress("stage_start", stage="synthesize", model=SYNTHESIZER)
-    if not json_mode:
-        print(f"\n{'─'*60}")
-        print("Stage 3: Synthesize (creating consensus)...")
-    s3_start = time.time()
-    consensus, s3_usage = stage3_synthesize(question, responses, scored)
-    s3_duration = int((time.time() - s3_start) * 1000)
-    emit_progress("stage_done", stage="synthesize", duration_ms=s3_duration)
-
-    total_duration = int((time.time() - total_start) * 1000)
-
-    if json_mode:
-        # Merge model results from all stages
-        all_models = {}
-        for m in s1_models:
-            all_models[m["name"]] = {**m, "stages": ["diverge"]}
-        for m in s2_models:
-            name = m["name"]
-            if name in all_models:
-                all_models[name]["inputTokens"] += m["inputTokens"]
-                all_models[name]["outputTokens"] += m["outputTokens"]
-                all_models[name]["stages"].append("rank")
-                if m["status"] == "error":
-                    all_models[name]["status"] = "partial"
-            else:
-                all_models[name] = {**m, "stages": ["rank"]}
-
-        output = {
-            "models": list(all_models.values()),
-            "synthesizer": {
-                "modelId": SYNTHESIZER,
-                "inputTokens": s3_usage["prompt_tokens"],
-                "outputTokens": s3_usage["completion_tokens"],
-            },
-            "stages": {
-                "diverge": {"durationMs": s1_duration, "models": [m["name"] for m in s1_models if m["status"] == "success"]},
-                "rank": {"durationMs": s2_duration, "models": [m["name"] for m in s2_models if m["status"] == "success"]},
-                "synthesize": {"durationMs": s3_duration, "model": SYNTHESIZER},
-            },
-            "totalDurationMs": total_duration,
-            "consensus": consensus.strip(),
-        }
-        print(json.dumps(output))
-    else:
-        print(f"\n{'='*60}")
-        print("  CONSENSUS ANSWER")
-        print(f"{'='*60}\n")
-        print(consensus.strip())
-        print(f"\n{'='*60}")
-        print(f"  Models: {len(responses)}/{len(MODELS)} responded")
-        print(f"{'='*60}\n")
-
-    # Append per-run, per-model token usage to a JSONL log so downstream tools
-    # can chart council spend. OpenRouter's own /activity endpoint needs a
-    # management key, so this is the only record of per-model counts.
-    # MULTILLM_USAGE_LOG sets the path; default is next to this script. Older
-    # log lines lack the "models" field, so readers must not assume it.
+    from council_run import CouncilRun, Blocked
+    opts = _parse_args(sys.argv[1:])
     try:
-        per_model: dict = {}
-        for m in s1_models:
-            entry = per_model.setdefault(m["name"], {"inputTokens": 0, "outputTokens": 0})
-            entry["inputTokens"] += m.get("inputTokens", 0)
-            entry["outputTokens"] += m.get("outputTokens", 0)
-        for m in s2_models:
-            entry = per_model.setdefault(m["name"], {"inputTokens": 0, "outputTokens": 0})
-            entry["inputTokens"] += m.get("inputTokens", 0)
-            entry["outputTokens"] += m.get("outputTokens", 0)
-        synth_entry = per_model.setdefault(f"{SYNTHESIZER} (synth)", {"inputTokens": 0, "outputTokens": 0})
-        synth_entry["inputTokens"] += s3_usage.get("prompt_tokens", 0)
-        synth_entry["outputTokens"] += s3_usage.get("completion_tokens", 0)
-
-        total_input = sum(e["inputTokens"] for e in per_model.values())
-        total_output = sum(e["outputTokens"] for e in per_model.values())
-        usage_log_env = os.environ.get("MULTILLM_USAGE_LOG", "")
-        usage_log = (pathlib.Path(os.path.expanduser(usage_log_env)) if usage_log_env
-                     else pathlib.Path(__file__).resolve().parent / "usage_log.jsonl")
-        with usage_log.open("a") as f:
-            f.write(json.dumps({
-                "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "inputTokens": total_input,
-                "outputTokens": total_output,
-                "totalDurationMs": total_duration,
-                "models": per_model,
-            }) + "\n")
-    except Exception as e:
-        print(f"warn: usage_log write failed: {e}", file=sys.stderr)
+        with run_lock(opts["resume"] or opts["out_dir"]):
+            state, directory = prepare_run(opts)
+            runner = CouncilRun(SimpleNamespace(**globals()), state, directory)
+            output = runner.run()
+            try:
+                complete(output)
+            except OSError as error:
+                print(f"warn: completion marker failed: {error}", file=sys.stderr)
+        if opts["json"]:
+            print(json.dumps(output))
+        else:
+            print(f"CONSENSUS — {output['modelsResponded']}/{output['modelsTotal']} responses, {output['rankingsReceived']} rankings" + (" — DEGRADED" if output["degraded"] else ""))
+            print(output["consensus"])
+    except Blocked as blocked:
+        if opts["json"]:
+            print(json.dumps(blocked.output))
+        raise SystemExit(blocked.code)
+    except (CouncilError, OSError) as error:
+        kind = error.kind if isinstance(error, CouncilError) else "checkpoint"
+        print(f"COUNCIL BLOCKED — {kind}: {error}", file=sys.stderr)
+        if opts["json"]:
+            print(json.dumps({"error": kind, "detail": str(error), "checkpoint": opts["resume"] or opts["out_dir"]}))
+        raise SystemExit(4 if kind == "checkpoint" else 1)
 
 
 if __name__ == "__main__":

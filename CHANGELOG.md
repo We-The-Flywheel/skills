@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.37.2 — Resumable council with explicit coverage
+
+- Save atomic, request-bound checkpoints and reuse answers and valid peer rankings on resume; completed runs return the original result metadata without new provider calls.
+- Report every configured model, actual answer/ranking coverage, degraded results and retry times. Invalid rankings never invent a peer order; key-wide failures stop bounded retries and fallback.
+- Include preflight usage and add maintained fake-gateway, failure/recovery and CLI subprocess regressions. Keep the canonical multillm command and multi-llm shortcut.
+
 ## 0.37.1 — Learn from interactions and mistakes
 
 - Wrapup reviews user corrections and agent errors, including short interactions, and saves concrete prevention guidance with evidence in an authorized durable location.
