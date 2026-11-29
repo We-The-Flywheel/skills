@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.38.0 — Cinematic Ad
+
+- Add `cinematic-ad`: a five-stage pipeline for AI video ads and dialogue scenes (brief and characters, shot list and props, reference sheets and voices, 3D previs with 180-degree camera blocking, draft-then-upscale generation with an anti-robotic acting pass). Ships a scene-bible template and nine fill-in prompt templates.
+
 ## 0.37.2 — Resumable council with explicit coverage
 
 - Save atomic, request-bound checkpoints and reuse answers and valid peer rankings on resume; completed runs return the original result metadata without new provider calls.
