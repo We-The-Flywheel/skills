@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.38.1 — AEO / GEO defined in content-gate
+
+- `content-gate` Step 9 now defines AEO, GEO and LLM optimization: the same commercial "best X" content written for SEO, one dedicated page per related topic, and an eight-point checklist for pages answer engines can quote.
+
 ## 0.38.0 — Cinematic Ad
 
 - Add `cinematic-ad`: a five-stage pipeline for AI video ads and dialogue scenes (brief and characters, shot list and props, reference sheets and voices, 3D previs with 180-degree camera blocking, draft-then-upscale generation with an anti-robotic acting pass). Ships a scene-bible template and nine fill-in prompt templates.

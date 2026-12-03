@@ -266,6 +266,29 @@ click at all**: readers form their decision across AI answers, Reddit threads,
 and review aggregators *before* they ever visit. The extractable above-fold
 answer is frequently the **only** impression the page makes.
 
+**What AEO / GEO / LLM optimization means.** Answer engine optimization,
+generative engine optimization and "LLM optimization" are one goal: get the
+page cited, quoted or recommended by ChatGPT, Perplexity, Gemini, Claude and
+Google AI Overviews, on top of ranking in classic search. It is **not a
+separate genre**. It is the same commercial page you write for SEO ("best X",
+"best X for Y", "X vs Y", "X alternatives"), still picking winners and saying
+"best". Do not trade a money page for a neutral explainer. Every related topic
+with demand gets its own dedicated page (one primary query per URL, Step 0.5),
+because answer engines cite the page that owns the question. A "best X" page
+is AEO/GEO-ready when it has:
+
+1. the verdict (top pick and why) in the first 2–4 sentences (9.4);
+2. a ranked list with a "best for" label on every entry;
+3. a comparison table with the same attributes for every entry;
+4. verifiable facts with a named, dated source (Step 2);
+5. clear entities: official names, places and brands, linked and in schema (Step 7);
+6. question-shaped H2s with answer-first paragraphs, plus FAQ and People-Also-Ask coverage (9.10, Step 6);
+7. honest trade-offs ("skip it if") and a short "how we picked" with a named author;
+8. a real Updated date and current data (9.1).
+
+Not AEO/GEO: separate "for AI" copies, hidden text or prompts aimed at bots,
+stuffing "ChatGPT" or "AI" into copy, or thin pages for every prompt variant.
+
 | # | Check | Pass criterion |
 |---|---|---|
 | 9.1 | **Freshness** (top citation factor) | Visible `Updated: YYYY-MM-DD` + `dateModified` reflecting a real change — never a build-stamp |
