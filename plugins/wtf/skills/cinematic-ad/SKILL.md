@@ -77,6 +77,10 @@ Dialogue shots run 3–8 s each.
 1. **Shot by shot.** For each shot: number, duration, shot size (wide, medium,
    over-the-shoulder, close-up, insert), which character speaks, the line, the
    listener's reaction, and what each character's hands are doing.
+   When dialogue hands off to a music-led montage, identify the last line, the
+   action or sound that cues the music, and the first image that pays off the
+   line. Plan the remaining montage around what the viewer should remember
+   about the product.
 2. **Recurring prop list.** Every object a character handles more than once, with
    its exact look and which hand holds it in which shot. Inconsistent props are the
    most visible continuity error in AI video.

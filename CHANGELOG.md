@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.38.2 — Cinematic Ad montage planning
+
+- Plan the transition from a spoken line to a music-led montage in the shot list, including the music cue and the first image that pays off the line.
+
 ## 0.38.1 — AEO / GEO defined in content-gate
 
 - `content-gate` Step 9 now defines AEO, GEO and LLM optimization: the same commercial "best X" content written for SEO, one dedicated page per related topic, and an eight-point checklist for pages answer engines can quote.
