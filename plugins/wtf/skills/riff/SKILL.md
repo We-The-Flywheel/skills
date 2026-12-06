@@ -3,7 +3,7 @@ name: riff
 description: >-
   Generate 3-5 far-apart, fully rendered design directions for one UI surface in one side-by-side compare artifact, then lock the winner via moodboard. Use for riff, show me directions, give me a few options, explore designs. Not for repos with a locked design system.
 user-invocable: true
-argument-hint: "[surface to riff on] [--n 3..5] [--include <aesthetic>]"
+argument-hint: "[surface to riff on] [--n 3..5] [--include <aesthetic>] [--ref <url>]... [--anti <url>]... [--fidelity replica|close|loose]"
 allowed-tools:
   - Read
   - Write
@@ -31,11 +31,14 @@ browser and pick from. You generate; the human judges; `wtf:moodboard` locks
 the winner into design decisions; whatever design-system enforcement your repo
 uses takes over from there.
 
+**Local overlay.** If `~/.local/share/flywheel/house/riff.md` exists, read it before starting and apply it on top of this skill: it holds an organisation's own rules, tools and paths for this workflow. Where the two conflict, the overlay wins. No overlay, no change.
+
 ## Hard rules
 
 1. **Gate-exempt, not craft-exempt.** Do NOT load `design/DESIGN.md`,
    `design/tokens.json`, or any brand stylesheet — escaping the existing
-   system's gravity is the point. But AI-slop is still slop, and it applies to
+   system's gravity is the point. References are different: sites or samples
+   the user names are binding input, not gravity to escape (Step 1b). But AI-slop is still slop, and it applies to
    every direction. If the repo ships an anti-slop baseline of its own, read it
    before building. Otherwise these are the floor, in ANY direction: no
    purple-pink (or violet-fuchsia) gradients · no Inter/Roboto/Arial as a
@@ -71,12 +74,43 @@ Gather the minimum needed to make each direction *about this product*:
 - **Raw material**: real copy (headline, value prop), real assets (logo,
   product shots, photography). Ask for what's missing — front-loading real
   assets is the single highest-leverage input (field note on design.tfw.bz).
+- **References and anti-references**: sites or samples the user likes, how
+  closely to follow them (**fidelity**: `replica`, `close` or `loose`), and
+  sites this must not look like. Include the team's own recent work as
+  anti-references, so a new client never gets a re-skin of the last one. A
+  riff with no reference starts from the model's defaults, which is the
+  generic look this skill exists to avoid: ask for at least one.
 - **Hard constraints only**: framework, must-keep elements, legal copy.
-  Aesthetic preferences are NOT collected here — that's what the directions
-  are for.
+  Other aesthetic preferences are NOT collected here — that's what the
+  directions are for.
 
 Batch all questions into one `AskUserQuestion` call. If the user gave enough
-in the invocation, skip straight to Step 2.
+in the invocation, skip the questions; still run Step 1b whenever references
+were given, then go to Step 2.
+
+## Step 1b — Reference mode (when references were given)
+
+A model treats a screenshot as loose inspiration and drifts back to its own
+defaults. Before any direction, write each reference down as measured values:
+
+- Open the reference in a browser and record, per role (H1, H2, body, nav,
+  buttons): font family, weight, size and line height, letter-spacing and
+  case. Record the page background, the main surface colours and text
+  colours (as hex), corner radii, content width, and the section order from
+  top to bottom. Save it as `references/<host>/BREAKDOWN.md` in the riff
+  folder, with a desktop and a 390 px screenshot beside it.
+- Name the two or three signature moves a visitor would remember.
+
+Then apply the fidelity the user chose:
+
+| Fidelity | What the directions may change |
+| --- | --- |
+| `replica` | Nothing structural. Every direction keeps the reference's type scale, colour roles, spacing rhythm and section order; directions differ only in imagery treatment, one signature interaction and copy emphasis. Use this when the user sent samples and wants them matched |
+| `close` (default with references) | Stay in the reference's lane: same register, density and type character. Directions differ in composition, colour strategy and the signature moment |
+| `loose` | References set tone and quality bar only; directions go far apart as in Step 2 |
+
+Forced diversity (rule 2) applies inside the lane the fidelity allows. Every
+anti-reference counts as a rejected family: no direction may resemble one.
 
 ## Step 2 — Direction selection (before any code)
 
@@ -86,7 +120,11 @@ headline IS the interface: 12rem variable-font type that responds to scroll
 velocity."* If you can't write a sharp thesis, the direction is filler; replace
 it.
 
-Composition rules:
+Composition rules (with references, the fidelity from Step 1b wins over
+every rule here and in Step 3: under `replica` the directions share the
+reference's fonts, palette and grid, and only the allowed variations differ;
+under `close` the family, wildcard and grid-breaking rules apply only inside
+the reference's lane):
 
 - Each direction from a **different family** (appendix below).
 - **At least one wildcard**: something the user wouldn't have asked for —
@@ -106,7 +144,7 @@ approval gate, just visibility.
 Each direction is `direction-<n>.html`: standalone, self-contained (inline
 CSS/JS, Google Fonts links allowed, assets referenced by absolute path or
 embedded). Craft bar per direction — applied per-direction rather
-than per-system:
+than per-system, and subordinate to the fidelity when references were given:
 
 - **Typography**: distinctive, characterful pairing per direction; never the
   same display font in two directions; hierarchy through scale + weight
@@ -147,6 +185,14 @@ The `index.html` shell:
 - A footer note: *"Diverge stage — gate-exempt. Winner locks via moodboard."*
 - Keep the shell chrome neutral (system font, near-white) so it never competes
   with the directions it frames.
+
+**Check before you show it.** Run the deterministic anti-slop scan your
+project provides over the directions, if it has one (never fetch an
+unreviewed package to fill the gap), and screenshot each direction at 390 px. Fix every
+finding and every horizontal overflow before the user sees anything; a
+direction that trips the floor in rule 1 is not ready. With references,
+say in one line per direction which reference it follows and where that
+shows.
 
 Then open `riff-<slug>-<date>/index.html` in the browser (`open` on macOS,
 `xdg-open` on Linux) and tell the user what

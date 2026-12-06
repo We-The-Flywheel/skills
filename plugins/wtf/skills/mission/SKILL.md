@@ -15,7 +15,7 @@ allowed-tools:
 department: engineering
 ---
 
-# Mission
+# Multi-agent implementation and milestone verification
 
 A mission is a long build run by three kinds of agent that never grade their own work.
 You, in the main session, are the **orchestrator**. You plan, delegate, and keep the

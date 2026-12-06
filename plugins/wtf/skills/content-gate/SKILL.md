@@ -1,7 +1,7 @@
 ---
 name: content-gate
 description: >-
-  Ten-step pre-publish gate for web content (drafting, fact-check, de-AI, OG image and meta, FAQ and JSON-LD, E-E-A-T, analytics, AI-citation readiness). Emits a PASS/FAIL card. Use for content gate, is this ready to publish, can this page go live.
+  Review a web page before publication for fact-checking, SEO, answer engine optimization (AEO), generative engine optimization (GEO), AI citations, FAQ and JSON-LD structured data, E-E-A-T, editorial voice, Open Graph previews and analytics. Use when deciding whether an article is ready to publish.
 allowed-tools:
   - Read
   - Grep
@@ -22,7 +22,7 @@ uses:
 department: content
 ---
 
-# Content gate: ten checks before anything goes public
+# Pre-publication content review for SEO, AEO and GEO
 
 **Local overlay.** If `~/.local/share/flywheel/house/content-gate.md` exists, read it before starting and apply it on top of this skill: it holds an organisation's own rules, tools and paths for this workflow. Where the two conflict, the overlay wins. No overlay, no change.
 

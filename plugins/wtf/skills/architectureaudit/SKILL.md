@@ -1,10 +1,11 @@
 ---
 name: architectureaudit
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+description: >-
+  Audit codebase architecture for shallow modules, tangled dependencies and refactoring opportunities. Use for a repository-wide architecture review or to find modules that would benefit from a smaller interface.
 disable-model-invocation: true
 ---
 
-# Improve Codebase Architecture
+# Codebase architecture audit and refactoring opportunities
 
 Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.
 

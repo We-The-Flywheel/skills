@@ -10,7 +10,7 @@ metadata:
   hermes-category: productivity
 ---
 
-# Lavish Editor
+# Annotatable HTML reports, diagrams and comparisons
 
 Lavish Editor opens agent-generated HTML in the browser so a human can annotate it and send feedback back to the agent.
 Reach for it when a plan, comparison, diagram, table, code view, report, prototype, or review loop will be clearer as a page than as prose.

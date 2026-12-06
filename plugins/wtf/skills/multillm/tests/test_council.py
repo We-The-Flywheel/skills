@@ -157,9 +157,9 @@ class CouncilTest(unittest.TestCase):
     def test_preflight_blocks_below_quorum_without_stage1(self):
         SCENARIO["openai/gpt-4.1-mini"] = (403, BUDGET_BODY)
         SCENARIO["google/gemini-3.1-flash-lite"] = (403, BUDGET_BODY)
-        for mid in ("deepseek/deepseek-chat-v3-0324",
-                    "mistralai/mistral-small-3.1-24b-instruct",
-                    "meta-llama/llama-3.3-70b-instruct"):
+        for mid in ("deepseek/deepseek-v3.2",
+                    "mistralai/mistral-small-3.2-24b-instruct",
+                    "meta-llama/llama-4-maverick"):
             SCENARIO[mid] = (404, ENDPOINT_BODY)
         code, out, _ = run_main(["--json", QUESTION])
         self.assertEqual(code, 4)
@@ -170,8 +170,8 @@ class CouncilTest(unittest.TestCase):
 
     def test_degraded_quorum_proceeds_and_labels(self):
         self.ok_all()
-        SCENARIO["deepseek/deepseek-chat-v3-0324"] = (404, ENDPOINT_BODY)
-        SCENARIO["mistralai/mistral-small-3.1-24b-instruct"] = (404, ENDPOINT_BODY)
+        SCENARIO["deepseek/deepseek-v3.2"] = (404, ENDPOINT_BODY)
+        SCENARIO["mistralai/mistral-small-3.2-24b-instruct"] = (404, ENDPOINT_BODY)
         code, out, _ = run_main(["--json", QUESTION])
         self.assertEqual(code, 0)
         payload = json.loads(out.strip().splitlines()[-1])

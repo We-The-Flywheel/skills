@@ -36,9 +36,9 @@ API_KEY = GATEWAY_TOKEN if GATEWAY_URL and GATEWAY_TOKEN else os.environ.get("OP
 MODELS = {
     "gemini-lite": "google/gemini-3.1-flash-lite",
     "gpt": "openai/gpt-4.1-mini",
-    "deepseek": "deepseek/deepseek-chat-v3-0324",
-    "mistral": "mistralai/mistral-small-3.1-24b-instruct",
-    "llama": "meta-llama/llama-3.3-70b-instruct",
+    "deepseek": "deepseek/deepseek-v3.2",
+    "mistral": "mistralai/mistral-small-3.2-24b-instruct",
+    "llama": "meta-llama/llama-4-maverick",
 }
 SYNTHESIZER = "google/gemini-3-flash-preview"
 DEFAULT_MIN_MODELS = 3

@@ -23,6 +23,18 @@
       "license": "Apache-2.0",
       "license_verified": "2026-09-29",
       "license_file_hash": "a22be4045580cf9fd55278e4a42f015aaaa828a859cef7ea19733d25da11755e"
+    },
+    "ootto-claude-content-skills": {
+      "repo": "https://github.com/Ootto-AI/claude-content-skills",
+      "license": "MIT",
+      "license_verified": "2026-11-20",
+      "license_file_hash": "7f75df5f672a1b75070f3ace70fd5aa4960977f12127c2767fd00ac77f20876e"
+    },
+    "googlechrome-modern-web-guidance": {
+      "repo": "https://github.com/GoogleChrome/modern-web-guidance",
+      "license": "Apache-2.0",
+      "license_verified": "2026-11-24",
+      "license_file_hash": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     }
   },
   "skills": [
@@ -212,6 +224,15 @@
       "last_synced": "2026-09-29",
       "local_modifications": true,
       "notes": "Single-file agent, not a skill dir: local_modifications is true so vendor-verify (which diffs plugins/wtf/skills/<name>) skips it. Content identical to upstream."
+    },
+    {
+      "name": "modern-web-guidance",
+      "source": "googlechrome-modern-web-guidance",
+      "upstream_path": "skills/modern-web-guidance",
+      "pinned_sha": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "last_synced": "2026-11-24",
+      "local_modifications": true,
+      "notes": "Upstream v1.0.2 (2b4aa13). guides/** are byte-identical to upstream. Local: SKILL.md rewritten and scripts/mwg.py + tests/ added to replace upstream's `npx -y modern-web-guidance@latest` CLI (skill-admission: no auto-latest packages; upstream CLI sends telemetry by default) with an offline stdlib BM25 search; retrieve rewrites the guides' npx cross-references. Not vendored: legacy-scan.mjs, gen/ embeddings, chrome-extensions skill. vendor-sync pull prints a diff for manual merge of SKILL.md; guides can be overwritten."
     }
   ]
 }

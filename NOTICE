@@ -185,3 +185,57 @@ docs/ and DECISIONS.md directly. The upstream research_codebase_nt,
 create_plan_generic and iterate_plan_nt commands are renamed to
 research_codebase, create_plan and iterate_plan. validate_plan and the three
 agents are unmodified.
+
+-------------------------------------------------------------------------------
+skills/modern-web-guidance
+-------------------------------------------------------------------------------
+Derived from "skills/modern-web-guidance" in https://github.com/GoogleChrome/modern-web-guidance (pinned at 2b4aa13a72dd47cd135b06ce5abfccd92e19b24f).
+  Source:  https://github.com/GoogleChrome/modern-web-guidance
+  License: Apache-2.0
+
+  Copyright 2026 Google LLC
+  Licensed under the Apache License, Version 2.0 (full text: LICENSES/Apache-2.0.txt).
+
+Modifications by The Flywheel: guides/ are unmodified. SKILL.md is rewritten
+and scripts/mwg.py plus tests/ are added, replacing the upstream npx CLI with
+an offline local search; retrieve rewrites the guides' npx cross-references
+when printing them. legacy-scan, the search embeddings and the
+chrome-extensions skill are not included.
+
+skills/websitegrounding/references/evidence-methods.md
+-------------------------------------------------------------------------------
+Adapted from five skills in "claude-content-skills" by Ootto (pinned at
+691875ac3eafaf84ec0bdb0283728c85d2cb3413): skills/audience-personas,
+skills/social-listening, skills/positioning-audit, skills/competitor-positioning
+and skills/social-proof-mining.
+  Source:  https://github.com/Ootto-AI/claude-content-skills
+  License: MIT
+
+  MIT License
+
+  Copyright (c) 2026 Ootto
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+Modifications by The Flywheel: the five social-media skills are condensed into
+three website-grounding methods (audience from evidence, positioning sentence and
+stress test, proof units), reframed from social profiles to websites, with the
+upstream marketing links, cross-references to other upstream skills and
+platform-specific steps removed. Nothing else from the upstream repository is
+bundled; its installer and data-gathering skill were reviewed and not adopted.

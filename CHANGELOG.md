@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.40.1 — Skill discovery
+
+Clarified task descriptions and headings for planning, content review, architecture, design and session skills. Includes the cinematic ad and modern web guidance skills.
+
+## 0.40.0 — websitegrounding evidence methods
+
+- websitegrounding gains `references/evidence-methods.md`: cluster real visitor language into audiences, write and stress-test a positioning sentence, and turn approved evidence into proof units for supported claims. Adapted from Ootto's MIT claude-content-skills (attribution in NOTICE).
+
+## 0.39.0 — modern-web-guidance
+
+- New skill modern-web-guidance: the Chrome/Edge/Firefox/MDN Modern Web Guidance guides (Apache-2.0, upstream v1.0.2) vendored at a pinned revision, with an offline BM25 search/retrieve script in place of the upstream npx CLI. No package download, no telemetry. Top-5 hit rate about 93% on upstream's own agent query test split.
+- scrub-check no longer flags the CSS `sin()` function as the internal host name.
+
+## 0.38.0 — riff reference mode
+
+- multillm council seats move to cheaper, newer models: DeepSeek V3.2, Mistral Small 3.2 and Llama 4 Maverick.
+- riff takes reference sites with a fidelity (replica, close, loose) and anti-references, writes each reference down as measured values before any direction, and runs an anti-slop scan and a 390 px check before showing directions. Adds a local overlay hook (`house/riff.md`).
+
 ## 0.38.2 — Cinematic Ad montage planning
 
 - Plan the transition from a spoken line to a music-led montage in the shot list, including the music cue and the first image that pays off the line.

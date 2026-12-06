@@ -118,9 +118,9 @@ Authoritative list: the `MODELS` dict in `council.py` — this section mirrors i
 
 - **Gemini 3.1 Flash Lite** (ultra-cheap) - Google's fast model
 - **GPT-4.1 Mini** (cost-efficient) - OpenAI's small model
-- **DeepSeek V3** (ultra-cheap) - DeepSeek's flagship
-- **Mistral Small 3.1** (ultra-cheap) - Mistral's efficient model, European perspective
-- **Llama 3.3 70B** (ultra-cheap) - Meta's open-weights model
+- **DeepSeek V3.2** (ultra-cheap) - DeepSeek's flagship chat model
+- **Mistral Small 3.2** (ultra-cheap) - Mistral's efficient model, European perspective
+- **Llama 4 Maverick** (ultra-cheap) - Meta's open-weights model
 - **Synthesizer:** Gemini 3 Flash Preview (creates consensus from ranked responses)
 
 3 AI ecosystems represented: US (Google, OpenAI, Meta), China (DeepSeek), Europe (Mistral).

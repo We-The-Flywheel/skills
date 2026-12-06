@@ -1,8 +1,9 @@
 ---
-description: Implement technical plans from docs/plans with verification
+description: >-
+  Execute an approved implementation plan phase by phase. Use when the plan is ready and the user wants the code changes implemented and verified.
 ---
 
-# Implement Plan
+# Execute an approved implementation plan
 
 You are tasked with implementing an approved technical plan from `docs/plans/`. These plans contain phases with specific changes and success criteria.
 

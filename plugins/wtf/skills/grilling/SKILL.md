@@ -1,13 +1,11 @@
 ---
 name: grilling
 description: >-
-  Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to
-  stress-test their thinking, or uses any 'grill' trigger phrases. Also collects the open
-  questions and pending decisions already in the thread and asks them: use when the user says
-  /questions, "what's open", "ask me the open questions", "repeat the open questions", or
-  "what do you need from me".
+  Surface open questions and pending decisions, or stress-test a plan by interviewing the user. Use for “what do you need from me?”, “what’s open?”, /questions, “grill me”, or requests to challenge an idea.
 department: engineering
 ---
+
+# Open questions and plan stress-testing
 
 Two modes, one method:
 
