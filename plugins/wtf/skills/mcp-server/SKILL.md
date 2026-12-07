@@ -92,11 +92,13 @@ lists connected servers and their tools. If a server appears with zero tools, it
 URL=https://example.net/api/agent/mcp
 H=(-H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream')
 
-curl -s -D /tmp/mcp-init.headers -X POST "$URL" "${H[@]}" \
+curl -s -D /tmp/mcp-init.headers -o /tmp/mcp-init.body -X POST "$URL" "${H[@]}" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"probe","version":"0.1"}}}'
 
 SID=$(grep -i '^mcp-session-id:' /tmp/mcp-init.headers | cut -d' ' -f2 | tr -d '\r')
-H+=(-H 'MCP-Protocol-Version: 2025-06-18')   # use the version the server returned
+cat /tmp/mcp-init.body   # JSON or an SSE `data:` line; check result.protocolVersion
+PV=$(grep -o '"protocolVersion" *: *"[^"]*"' /tmp/mcp-init.body | head -1 | cut -d'"' -f4)
+H+=(-H "MCP-Protocol-Version: ${PV:-2025-06-18}")   # the version the server negotiated
 [ -n "$SID" ] && H+=(-H "Mcp-Session-Id: $SID")
 
 # Finish the handshake before any other request
