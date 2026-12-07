@@ -86,21 +86,27 @@ The only real test is seeing tools come back. Two ways:
 
 lists connected servers and their tools. If a server appears with zero tools, it registered but did not load.
 
-**From the shell**, against a remote server:
+**From the shell**, against a remote server. Keep the response headers from `initialize`: a stateful server returns an `Mcp-Session-Id`, and every later request must send it back (a missing ID gets HTTP 400). Later requests also send the negotiated `MCP-Protocol-Version`.
 
 ```bash
-curl -s -X POST https://example.net/api/agent/mcp \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json, text/event-stream' \
+URL=https://example.net/api/agent/mcp
+H=(-H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream')
+
+curl -s -D /tmp/mcp-init.headers -X POST "$URL" "${H[@]}" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"probe","version":"0.1"}}}'
+
+SID=$(grep -i '^mcp-session-id:' /tmp/mcp-init.headers | cut -d' ' -f2 | tr -d '\r')
+H+=(-H 'MCP-Protocol-Version: 2025-06-18')   # use the version the server returned
+[ -n "$SID" ] && H+=(-H "Mcp-Session-Id: $SID")
+
+# Finish the handshake before any other request
+curl -s -X POST "$URL" "${H[@]}" -d '{"jsonrpc":"2.0","method":"notifications/initialized"}'
 ```
 
-Then `tools/list`:
+Then `tools/list`, in the same shell so the session headers carry over:
 
 ```bash
-curl -s -X POST https://example.net/api/agent/mcp \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json, text/event-stream' \
+curl -s -X POST "$URL" "${H[@]}" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
 ```
 
@@ -111,9 +117,7 @@ Streamable HTTP servers return either `application/json` or `text/event-stream`.
 Advertised is not the same as working. Pick the simplest tool and call it:
 
 ```bash
-curl -s -X POST https://example.net/api/agent/mcp \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json, text/event-stream' \
+curl -s -X POST "$URL" "${H[@]}" \
   -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_consensus","arguments":{"game":"btm"}}}'
 ```
 
@@ -140,7 +144,7 @@ A 200 with an empty `content` array is a failure wearing a success status code.
 
 ## Publishing a server to a registry
 
-The official MCP Registry reads a manifest from the repo. A registry entry repo is often *just* that manifest:
+The official MCP Registry reads a `server.json` manifest from the repo. A server hosted at a URL is listed under `remotes`; `packages` is only for servers that ship a runnable package (npm, PyPI, OCI), and the registry verifies you own every package you declare. A registry entry repo for a hosted server is often *just* this manifest:
 
 ```json
 {
@@ -148,13 +152,8 @@ The official MCP Registry reads a manifest from the repo. A registry entry repo 
   "description": "What the server does",
   "status": "active",
   "version": "1.0.0",
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "@owner/server",
-      "version": "1.0.0",
-      "transport": { "type": "streamable-http", "url": "https://example.net/mcp" }
-    }
+  "remotes": [
+    { "type": "streamable-http", "url": "https://example.net/mcp" }
   ]
 }
 ```
