@@ -1,8 +1,17 @@
 # Changelog
 
-## 0.41.0 — viral
+## 0.42.0 — viral
 
-- New skill viral: plan, score and improve Instagram posts for reach per channel (create, improve and calendar modes). Frame-0 hooks, sound-off captions, searchable captions, sends/saves CTAs, trial reels, Meta AI translations, music on photos and carousels, timing, originality rules, a 20-point scorecard and a 24 h / 72 h / 7 d insights loop. Ships a sourced December 2026 platform reference with evidence grades, seven channel archetypes, a channel playbook template, and support for a local overlay and private channel playbooks (not shipped in this repo).
+- Added one Instagram skill for planning, reviewing and scoring posts by channel. It includes channel playbooks, Mosseri’s ranking guidance, a one-take expert Reel format and a post-performance review.
+
+## 0.41.1 — mcp-server probe fixes
+
+- mcp-server: the shell probes keep the `Mcp-Session-Id` and `MCP-Protocol-Version` headers from `initialize` and send `notifications/initialized`, so stateful Streamable HTTP servers are not misreported as broken.
+- mcp-server: the registry example lists a hosted server under `remotes`; `packages` is only for runnable packages.
+
+## 0.41.0 — mcp-server
+
+- New skill mcp-server (community contribution, PR #22): register, verify and debug MCP servers over stdio and Streamable HTTP, with handshake and tools/list probes, a failure-mode table and the registry manifest pattern.
 
 ## 0.40.1 — Skill discovery
 

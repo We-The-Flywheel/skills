@@ -59,7 +59,8 @@ Hook patterns that fit most channels: result first ("I cut X by Y"), counter-int
 
 ## Step 3: build the body
 
-- **Reels:** one idea, trim every pause, a visual change every 1 to 3 seconds, captions burned in or auto-captions on (about half of viewers watch muted), keep under 3 minutes (longer Reels are not recommended to non-followers), loopable end. Use original footage or your own edit; no other platform's watermark.
+- **Reels:** one idea, trim every pause, a visual change every 1 to 3 seconds for edited formats, captions burned in or auto-captions on (about half of viewers watch muted), keep under 3 minutes (longer Reels are not recommended to non-followers), loopable end. Use original footage or your own edit; no other platform's watermark.
+- **One-take expert series:** For a credible speaker, keep the continuous shot and natural pauses. A series-and-audience opening can carry the hook. Score pacing by clarity and delivery.
 - **Carousels:** slide 1 hook, slide 2 payoff starts (it is the slide most often re-served), one point per slide, consistent layout, a final slide with one next action. Up to 20 slides; use as many as the content needs, not more.
 - Keep key text above platform controls (bottom ~25% of a 9:16 Reel, right edge for buttons). Export at 1080 px wide; 4:5 for feed, 9:16 for Reels and Stories.
 - Measurements, estimates and projections must look different and carry dates and units.
@@ -77,7 +78,7 @@ Hook patterns that fit most channels: result first ("I cut X by Y"), counter-int
 
 Pull the levers that fit; say which ones you pulled and why.
 
-1. **Trial Reels** for new or small accounts, new formats and risky hooks: shown to non-followers first. Followers see a trial only after it is shared to everyone: by hand from its insights, or automatically when it performs if "Share to everyone automatically" is on in Trial settings. Test hook variants as separate trials, not reposts.
+1. **Trial Reels** for new or small accounts, new formats and risky hooks: shown to non-followers first. Followers may encounter a trial through a share or an audio, location or filter page. To distribute it to followers generally, share it from Insights or enable automatic sharing for a successful trial. Test hook variants as separate trials, not reposts.
 2. **Meta AI translations** (dubbing and lip sync) when the channel's audience or the topic travels across languages; check the dub before publishing.
 3. **Music** from the Instagram library on Reels, photos and carousels; keep licensed audio only.
 4. **Timing**: post when the channel's own Insights show followers are active; space posts so they do not compete; reply to comments in the first hour.
@@ -107,7 +108,7 @@ Score each item 0, 1 or 2; report the total out of 20 and the top three fixes.
 ## Step 7: measure and feed the loop
 
 - Record metrics at **24 h, 72 h and 7 d**: views, reach, share of non-followers, average watch time / completion (Reels), likes, comments, **sends** and **saves**, and follows.
-- Compare **rates, not totals** (Mosseri's first piece of advice to creators). Divide only the engagement counts by reach: likes, sends, saves and comments per reach. Keep average watch time and completion as they are, because they are already normalized. Compare all of them with the channel's median. A post that meets the playbook's winner threshold (3x its own median when the playbook sets none) is a **winner**; note why (hook, format, topic). With fewer than about 10 posts or a zero median, compare raw counts with the account's last 10 posts instead and say the baseline is thin.
+- Compare **rates, not totals** (Mosseri's first piece of advice to creators). When reach is zero, mark per-reach rates unavailable. Otherwise divide engagement counts by reach: likes, sends, saves and comments per reach. Keep average watch time and completion as they are, because they are already normalized. Compare all of them with the channel's median. Use the channel playbook’s winner criterion when its required data is available. For a median multiple, first check for at least about 10 comparable posts and a positive median. With a thin or zero baseline, report the observed counts and reach and leave the multiple unavailable. A first send after ten zero-send posts is worth recording. With an adequate baseline and no playbook criterion, use 3x the median for the metric tied to the post’s goal. Change one variable in the next test, such as the opening line, topic, length or setting.
 - **Reverse from winners**: turn each winner into 3 to 5 derivatives (new hook, other format, deeper follow-up, translation, carousel recap of a Reel).
 - Write the lesson back to the channel playbook ("What worked" / "What did not"), with dates. Weekly: review all posts, keep the best two patterns, drop the worst.
 
