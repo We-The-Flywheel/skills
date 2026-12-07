@@ -20,7 +20,7 @@ Adam Mosseri's own reels on @mosseri: "How ranking works" parts 1, 2 and 4 (Sept
 - **Breaking content (auditioning):** a post is shown first to some non-followers. If it beats expectations, it is shown to more people, again and again, so a small public account can reach hundreds of thousands or millions. **A**
 - **Creator advice (part 4):**
   1. Look at rates, not totals. Of the people who saw a reel, what % liked it and what % sent it, plus the average watch time. Rates explain why one post did better than another. **A**
-  2. Keep experimenting, because what resonates changes within months. Look for the overlap between what fits your identity and goals and what resonates. Trial Reels go to non-followers only, so a test doesn't hit your profile or followers. **A**
+  2. Keep experimenting, because what resonates changes within months. Look for the overlap between what fits your identity and goals and what resonates. Trial Reels go to non-followers first, so a test doesn't hit your profile or followers (Mosseri's wording is "just to non-followers", but followers can still see a trial if someone sends it to them, and Meta says trials can also surface on audio, location and filter pages). **A**
   3. Pick a posting frequency you can sustain. More posts mean more at-bats, but an aggressive schedule leads to burnout. **A**
 - **Format of the series itself:** see [talking-head-series.md](talking-head-series.md).
 
