@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.0 — viral
+
+- New skill viral: plan, score and improve Instagram posts for reach per channel (create, improve and calendar modes). Frame-0 hooks, sound-off captions, searchable captions, sends/saves CTAs, trial reels, Meta AI translations, music on photos and carousels, timing, originality rules, a 20-point scorecard and a 24 h / 72 h / 7 d insights loop. Ships a sourced December 2026 platform reference with evidence grades, seven channel archetypes, a channel playbook template and a local overlay for private channel playbooks.
+
 ## 0.40.1 — Skill discovery
 
 Clarified task descriptions and headings for planning, content review, architecture, design and session skills. Includes the cinematic ad and modern web guidance skills.

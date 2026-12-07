@@ -46,6 +46,7 @@ That's it. The skills are now available, namespaced under `wtf:`:
 - `wtf:video-analyze`
 - `wtf:videoedit`
 - `wtf:cinematic-ad`
+- `wtf:viral`
 
 To update later: `/plugin marketplace update flywheel`.
 
@@ -64,7 +65,7 @@ cd skills
 ```
 
 `install.sh` copies each skill into `~/.claude/skills/` with a `wtf-` prefix
-(`wtf-humanizer`, `wtf-multillm`, `wtf-visual-qa`, `wtf-premortem`, `wtf-wrapup`, `wtf-idiocycheck`, `wtf-release-gate`, `wtf-content-gate`, `wtf-og-meta-check`, `wtf-moodboard`, `wtf-websitegrounding`, `wtf-grilling`, `wtf-skill-test`, `wtf-verify-claim`, `wtf-review-feedback`, `wtf-knowledgepanel`, `wtf-axi`, `wtf-debug`, `wtf-memory-consolidate`, `wtf-sop`, `wtf-lavish`, `wtf-screamingfrog-check`, `wtf-video-analyze`, `wtf-videoedit`, `wtf-cinematic-ad`) so they never clash
+(`wtf-humanizer`, `wtf-multillm`, `wtf-visual-qa`, `wtf-premortem`, `wtf-wrapup`, `wtf-idiocycheck`, `wtf-release-gate`, `wtf-content-gate`, `wtf-og-meta-check`, `wtf-moodboard`, `wtf-websitegrounding`, `wtf-grilling`, `wtf-skill-test`, `wtf-verify-claim`, `wtf-review-feedback`, `wtf-knowledgepanel`, `wtf-axi`, `wtf-debug`, `wtf-memory-consolidate`, `wtf-sop`, `wtf-lavish`, `wtf-screamingfrog-check`, `wtf-video-analyze`, `wtf-videoedit`, `wtf-cinematic-ad`, `wtf-viral`) so they never clash
 with same-named skills you may already have. Re-running it skips anything already
 installed.
 Existing aliases are refreshed with a backup under `~/.claude/skills-disabled`;
@@ -109,6 +110,7 @@ flat under `plugins/wtf/skills/` — the categories below are organizational, no
 | Media | **video-analyze** | Analyzes video files without loading binary data into context: metadata (ffprobe), transcription (mlx-whisper), scene detection (PySceneDetect), and visual description of key frames (Ollama/LLaVA). | ffmpeg, ollama; `setup.sh` for the rest |
 | Media | **videoedit** | Thin pointer to the upstream [browser-use/video-use](https://github.com/browser-use/video-use) skill for conversational video editing: transcribe, cut, color grade, overlay animations, burn subtitles. | Clones the upstream repo on first use |
 | Media | **cinematic-ad** | Five-stage pipeline for AI video ads and dialogue scenes that stay consistent across shots: brief and character profiles, shot list with recurring props, character sheets, location plates and voice prompts, 3D previs with camera blocking (180-degree rule), then draft-tier generation in small batches with upscaling of approved takes only. Includes an anti-robotic acting pass (micro-pauses, emphasis, secondary activities), a scene-bible template and nine ready-to-fill prompt templates. Tool-agnostic. | Image, voice, 3D previs and video generation tools of your choice |
+| Media | **viral** | Plan, write, score and improve Instagram posts (Reels, carousels, photos, Stories) for reach on a specific channel: frame-0 hook, sound-off captions, searchable caption, sends/saves CTA, trial reels, Meta AI translations, music, timing, a 20-point pre-publish scorecard and a 24 h / 72 h / 7 d insights loop that feeds per-channel playbooks. Create, improve and calendar modes; sourced Q4 2026 platform reference with evidence grades; channel archetypes and a playbook template; local overlay for an organisation's own channel data. | None |
 
 **Commands and agents (Research, Plan, Implement).** The plugin also ships HumanLayer's RPI workflow as slash commands: `/wtf:research_codebase` documents the code as it is into `docs/research/`, `/wtf:create_plan` writes a phased plan to `docs/plans/`, `/wtf:iterate_plan` revises it, `/wtf:implement_plan` executes it phase by phase, and `/wtf:validate_plan` checks the result against the plan's success criteria. They use three read-only subagents: `codebase-locator`, `codebase-analyzer` and `codebase-pattern-finder`. Adopted from [humanlayer/humanlayer](https://github.com/humanlayer/humanlayer) (Apache-2.0). Plugin install only: `scripts/install.sh` copies skills, not commands or agents.
 
