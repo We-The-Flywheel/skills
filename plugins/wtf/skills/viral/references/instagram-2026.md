@@ -11,13 +11,13 @@ Evidence grades: **A** = stated by Instagram / Meta or its head, Adam Mosseri, a
 
 ## Mosseri's five reach tips for Reels (via 60seconds.marketing, Nov 2026)
 
-Summarised from on-screen text of a 70-second explainer reel (audio not reviewed):
+Summarised from on-screen text of a 70-second explainer reel (audio not reviewed). The attribution to Mosseri rests on this one secondary source, so the tips are graded **C** here; where a feature is confirmed elsewhere, its own grade is in the sections below.
 
-1. **Hook**: "give me a reason to keep watching those first three seconds". Skip the intro and open with the result. **A**
-2. **Captions**: about half of the time Reels are watched with the sound off, so add captions. **A**
-3. **Translations**: Meta AI dubs Reels into other languages for free; four languages cover more than half of Instagram's users worldwide. **A**
-4. **Music**: add music not only to Reels but also to photos and carousels. **A**
-5. **Trial Reels**: the big one for new accounts. A trial is shown to non-followers first; if it does well, it is shown to followers. **A**
+1. **Hook**: "give me a reason to keep watching those first three seconds". Skip the intro and open with the result. **C**
+2. **Captions**: about half of the time Reels are watched with the sound off, so add captions. **C**
+3. **Translations**: Meta AI dubs Reels into other languages for free; four languages cover more than half of Instagram's users worldwide. **C**
+4. **Music**: add music not only to Reels but also to photos and carousels. **C**
+5. **Trial Reels**: the big one for new accounts. A trial is shown to non-followers first; followers see it once it is shared to everyone (by hand, or automatically if that setting is on). **C**
 
 ## Reels
 

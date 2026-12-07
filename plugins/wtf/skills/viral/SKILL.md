@@ -77,7 +77,7 @@ Hook patterns that fit most channels: result first ("I cut X by Y"), counter-int
 
 Pull the levers that fit; say which ones you pulled and why.
 
-1. **Trial Reels** for new or small accounts, new formats and risky hooks: shown to non-followers first, then to followers if they perform. Test hook variants as separate trials, not reposts.
+1. **Trial Reels** for new or small accounts, new formats and risky hooks: shown to non-followers first. Followers see a trial only after it is shared to everyone: by hand from its insights, or automatically when it performs if "Share to everyone automatically" is on in Trial settings. Test hook variants as separate trials, not reposts.
 2. **Meta AI translations** (dubbing and lip sync) when the channel's audience or the topic travels across languages; check the dub before publishing.
 3. **Music** from the Instagram library on Reels, photos and carousels; keep licensed audio only.
 4. **Timing**: post when the channel's own Insights show followers are active; space posts so they do not compete; reply to comments in the first hour.
@@ -95,7 +95,7 @@ Score each item 0, 1 or 2; report the total out of 20 and the top three fixes.
 | 2 | One idea, paid off by the end |
 | 3 | Audience fit: the channel playbook's audience would send this to someone |
 | 4 | Proof: a real number, artifact, demonstration or source |
-| 5 | Pacing (Reel) or one point per slide (carousel), settled reading time |
+| 5 | Pacing (Reel), one point per slide (carousel), one focal point (photo) or one action per frame (Story); settled reading time |
 | 6 | Sound-off legibility and safe areas |
 | 7 | Caption line 1 is searchable; CTA asks for a send, save or real comment |
 | 8 | Original asset, no foreign watermark, licensed music |
@@ -107,7 +107,7 @@ Score each item 0, 1 or 2; report the total out of 20 and the top three fixes.
 ## Step 7: measure and feed the loop
 
 - Record metrics at **24 h, 72 h and 7 d**: views, reach, share of non-followers, average watch time / completion (Reels), likes, comments, **sends** and **saves**, and follows.
-- Compute per-reach ratios (sends per reach, saves per reach) and compare with the channel's median. A post at 3x or more of its own median is a **winner**; note why (hook, format, topic).
+- Compute per-reach ratios (sends per reach, saves per reach) and compare with the channel's median. A post that meets the playbook's winner threshold (3x its own median when the playbook sets none) is a **winner**; note why (hook, format, topic). With fewer than about 10 posts or a zero median, compare raw counts with the account's last 10 posts instead and say the baseline is thin.
 - **Reverse from winners**: turn each winner into 3 to 5 derivatives (new hook, other format, deeper follow-up, translation, carousel recap of a Reel).
 - Write the lesson back to the channel playbook ("What worked" / "What did not"), with dates. Weekly: review all posts, keep the best two patterns, drop the worst.
 

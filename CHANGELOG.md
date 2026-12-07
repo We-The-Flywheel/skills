@@ -2,7 +2,7 @@
 
 ## 0.41.0 — viral
 
-- New skill viral: plan, score and improve Instagram posts for reach per channel (create, improve and calendar modes). Frame-0 hooks, sound-off captions, searchable captions, sends/saves CTAs, trial reels, Meta AI translations, music on photos and carousels, timing, originality rules, a 20-point scorecard and a 24 h / 72 h / 7 d insights loop. Ships a sourced December 2026 platform reference with evidence grades, seven channel archetypes, a channel playbook template and a local overlay for private channel playbooks.
+- New skill viral: plan, score and improve Instagram posts for reach per channel (create, improve and calendar modes). Frame-0 hooks, sound-off captions, searchable captions, sends/saves CTAs, trial reels, Meta AI translations, music on photos and carousels, timing, originality rules, a 20-point scorecard and a 24 h / 72 h / 7 d insights loop. Ships a sourced December 2026 platform reference with evidence grades, seven channel archetypes, a channel playbook template, and support for a local overlay and private channel playbooks (not shipped in this repo).
 
 ## 0.40.1 — Skill discovery
 
