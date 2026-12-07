@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.0 — viral
+
+- New skill viral: plan, script and review short-form video for reach from Instagram's own ranking statements (Mosseri's 2026 ranking series): rate metrics, sends and completion, originality, recency, non-follower auditioning, Trial Reels and a sustainable cadence, plus the one-take talking-head series format with caption specs.
+
 ## 0.41.1 — mcp-server probe fixes
 
 - mcp-server: the shell probes keep the `Mcp-Session-Id` and `MCP-Protocol-Version` headers from `initialize` and send `notifications/initialized`, so stateful Streamable HTTP servers are not misreported as broken.
