@@ -75,6 +75,11 @@ stays draft until its actual reviewer approves it; do not mark it reviewed.
 Map each audience to the problem it needs the site to solve. Optional demographic
 or firmographic fields can remain absent. Record the evidence behind each choice.
 
+Read [evidence-methods.md](references/evidence-methods.md) when an audience,
+positioning or claim decision needs evidence: clustering real visitor language
+into audiences, a positioning sentence with its stress test, and proof units for
+supported claims.
+
 ## 3. Monetization and KPIs
 
 Record intended revenue mechanisms and their evidence. Separate an idea, a planned

@@ -14,7 +14,8 @@ cd "$REPO_ROOT"
 # Forbidden patterns (extended regex). Word boundaries on short host names so
 # substrings like "discussing"/"fuel"/"much" don't trigger false positives.
 PATTERNS=(
-  '\b(sin|hcm|fue|muc)\b'        # internal machine hostnames
+  '\b(hcm|fue|muc)\b'            # internal machine hostnames
+  '\bsin([^A-Za-z0-9_(]|$)'      # internal host, but not the CSS sin() function
   'sin:8300'                     # internal API host:port
   'flywheel\.bz'                 # internal domain
   'prommer\.net'                 # personal domain

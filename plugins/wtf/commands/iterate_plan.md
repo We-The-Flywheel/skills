@@ -1,9 +1,10 @@
 ---
-description: Iterate on existing implementation plans with thorough research and updates
+description: >-
+  Revise an existing implementation plan after feedback, changed requirements or new codebase findings. Use when the plan document needs an update.
 model: opus
 ---
 
-# Iterate Implementation Plan
+# Revise an existing implementation plan
 
 You are tasked with updating existing implementation plans based on user feedback. You should be skeptical, thorough, and ensure changes are grounded in actual codebase reality.
 

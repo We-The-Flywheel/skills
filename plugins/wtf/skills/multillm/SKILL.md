@@ -118,9 +118,9 @@ Authoritative list: the `MODELS` dict in `council.py` — this section mirrors i
 
 - **Gemini 3.1 Flash Lite** (ultra-cheap) - Google's fast model
 - **GPT-4.1 Mini** (cost-efficient) - OpenAI's small model
-- **DeepSeek V3** (ultra-cheap) - DeepSeek's flagship
-- **Mistral Small 3.1** (ultra-cheap) - Mistral's efficient model, European perspective
-- **Llama 3.3 70B** (ultra-cheap) - Meta's open-weights model
+- **DeepSeek V3.2** (ultra-cheap) - DeepSeek's flagship chat model
+- **Mistral Small 3.2** (ultra-cheap) - Mistral's efficient model, European perspective
+- **Llama 4 Maverick** (ultra-cheap) - Meta's open-weights model
 - **Synthesizer:** Gemini 3 Flash Preview (creates consensus from ranked responses)
 
 3 AI ecosystems represented: US (Google, OpenAI, Meta), China (DeepSeek), Europe (Mistral).
@@ -159,3 +159,75 @@ bash skills/multillm/council.sh "Best database for time-series data?"
 2. Peer rankings (how models rated each other)
 3. Synthesized consensus answer
 4. Cost estimate
+
+
+## Resumable runs and honest coverage
+
+Use a durable, private run directory for review work. Write the complete question
+into a prompt file, then pass the file path instead of embedding long source text
+in shell arguments. Keep prompts, responses, checkpoints and usage logs out of
+published skill artifacts and source control.
+
+```bash
+bash skills/multillm/council.sh --json --out-dir tmp/council-run --prompt-file tmp/council-prompt.txt
+bash skills/multillm/council.sh --json --resume tmp/council-run
+```
+
+The runner first probes configured models with a tiny request. A council needs
+three answers by default (`--min-models 3`); the five configured model IDs remain
+unchanged. Preflight failures remain visible in the result, including models
+skipped after a key-wide failure. Token usage includes these probes. Only
+transient rate-limit, network and upstream errors receive bounded retries.
+Authentication, credits and key-budget failures stop without retries or a
+synthesizer fallback. Report a returned `retryAfter` time when present; do not
+switch keys, models or providers to evade that failure.
+
+`--out-dir` writes `prompt.txt` and atomic, versioned `state.json` checkpoints.
+Each completed answer and valid ranking is saved. Resume binds the exact
+normalized prompt, model IDs, synthesizer, temperature, preflight choice and
+quorum. Omitted resume options inherit the saved values; explicit incompatible
+values, legacy unversioned state and corrupt state are rejected before provider
+calls. Keep rejected files for inspection and start a new directory when the
+question or configuration changes. Do not overwrite or silently reset a run.
+
+A synthesis retry reuses saved answers, labels, valid rankings and scores.
+A completed resume returns exactly the saved JSON result without provider calls.
+The configured synthesizer runs first; a nonfatal synthesis failure may use the
+best peer-ranked respondent as a single fallback. The result identifies the
+actual synthesizer model and whether fallback occurred.
+
+Rankings must contain every response label exactly once. A run with some valid
+rankings may synthesize, but incomplete answer or ranking coverage is explicitly
+`DEGRADED`. Zero valid rankings block synthesis with a resumable diagnostic; no
+peer order is fabricated. Default quorum does not imply all five answered.
+
+For every result, present the actual answer count and configured total, valid
+ranking count and expected count, and `DEGRADED` when true. Summarize each
+configured model's returned status and concise error class, plus the checkpoint
+path and earliest retry time for blocked work. Do not describe a partial council
+as five successful reviewers or replace it with an unreported alternative.
+`--json` emits progress on stderr and the complete result as the last stdout
+line; detailed responses and rankings live in `state.json`. The result includes
+token counts, not a guaranteed dollar-cost estimate. Nonzero exits are failures
+(exit 4 includes checkpoint/quorum blocks; exit 2 includes exhausted synthesis);
+retain the diagnostic and resume instructions rather than retrying indefinitely.
+
+Offline verification (uses a local fake gateway only):
+
+```bash
+python3 -B -m unittest discover -s skills/multillm/tests -v
+```
+
+Checkpointed runs are serialized per directory with a persistent `.council.lock`
+file. A competing process stops before provider calls; retry after the active run
+finishes. Do not remove the lock file: the OS releases its lock when the process
+exits or dies. Resume also recovers a durably saved synthesis after a crash
+without paying for the same completed result again. A request interrupted before
+its result was saved may still have been charged by the provider.
+
+Lead with one line such as `DEGRADED — 3/5 models, 2/3 rankings` or
+`BLOCKED — quorum not met`, then show each configured model once in a short status
+table. Include the exact `--resume` command and checkpoint link, and the earliest
+retry time if supplied. Link detailed diagnostics instead of repeating raw error
+bodies or dumping the full prompt. Apply this reporting contract to plan reviews
+and other checkpointed runs, including failures with exit codes 1, 2 or 4.

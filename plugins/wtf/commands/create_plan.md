@@ -1,9 +1,10 @@
 ---
-description: Create detailed implementation plans with thorough research and iteration
+description: >-
+  Create a new implementation plan for a feature or fix, with codebase research, phased changes and verifiable acceptance criteria.
 model: opus
 ---
 
-# Implementation Plan
+# Create a phased implementation plan
 
 You are tasked with creating detailed implementation plans through an interactive, iterative process. You should be skeptical, thorough, and work collaboratively with the user to produce high-quality technical specifications.
 

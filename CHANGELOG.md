@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.41.0 — mcp-server
+
+- New skill mcp-server (community contribution, PR #22): register, verify and debug MCP servers over stdio and Streamable HTTP, with handshake and tools/list probes, a failure-mode table and the registry manifest pattern.
+
+## 0.40.1 — Skill discovery
+
+Clarified task descriptions and headings for planning, content review, architecture, design and session skills. Includes the cinematic ad and modern web guidance skills.
+
+## 0.40.0 — websitegrounding evidence methods
+
+- websitegrounding gains `references/evidence-methods.md`: cluster real visitor language into audiences, write and stress-test a positioning sentence, and turn approved evidence into proof units for supported claims. Adapted from Ootto's MIT claude-content-skills (attribution in NOTICE).
+
+## 0.39.0 — modern-web-guidance
+
+- New skill modern-web-guidance: the Chrome/Edge/Firefox/MDN Modern Web Guidance guides (Apache-2.0, upstream v1.0.2) vendored at a pinned revision, with an offline BM25 search/retrieve script in place of the upstream npx CLI. No package download, no telemetry. Top-5 hit rate about 93% on upstream's own agent query test split.
+- scrub-check no longer flags the CSS `sin()` function as the internal host name.
+
+## 0.38.0 — riff reference mode
+
+- multillm council seats move to cheaper, newer models: DeepSeek V3.2, Mistral Small 3.2 and Llama 4 Maverick.
+- riff takes reference sites with a fidelity (replica, close, loose) and anti-references, writes each reference down as measured values before any direction, and runs an anti-slop scan and a 390 px check before showing directions. Adds a local overlay hook (`house/riff.md`).
+
+## 0.38.2 — Cinematic Ad montage planning
+
+- Plan the transition from a spoken line to a music-led montage in the shot list, including the music cue and the first image that pays off the line.
+
+## 0.38.1 — AEO / GEO defined in content-gate
+
+- `content-gate` Step 9 now defines AEO, GEO and LLM optimization: the same commercial "best X" content written for SEO, one dedicated page per related topic, and an eight-point checklist for pages answer engines can quote.
+
+## 0.38.0 — Cinematic Ad
+
+- Add `cinematic-ad`: a five-stage pipeline for AI video ads and dialogue scenes (brief and characters, shot list and props, reference sheets and voices, 3D previs with 180-degree camera blocking, draft-then-upscale generation with an anti-robotic acting pass). Ships a scene-bible template and nine fill-in prompt templates.
+
+## 0.37.2 — Resumable council with explicit coverage
+
+- Save atomic, request-bound checkpoints and reuse answers and valid peer rankings on resume; completed runs return the original result metadata without new provider calls.
+- Report every configured model, actual answer/ranking coverage, degraded results and retry times. Invalid rankings never invent a peer order; key-wide failures stop bounded retries and fallback.
+- Include preflight usage and add maintained fake-gateway, failure/recovery and CLI subprocess regressions. Keep the canonical multillm command and multi-llm shortcut.
+
+## 0.37.1 — Learn from interactions and mistakes
+
+- Wrapup reviews user corrections and agent errors, including short interactions, and saves concrete prevention guidance with evidence in an authorized durable location.
+
 ## 0.37.0 — Approved skill names and combined website grounding
 
 - Rename videoedit, architectureaudit and idiocycheck; combine site brief and charter/KPI grounding as websitegrounding. Preserve explicit legacy shortcuts.

@@ -4,7 +4,7 @@ description: >-
   Edit any video by conversation: transcribe, cut, color grade, overlay animations, burn subtitles. Ask questions, confirm the plan, execute, iterate, persist. Use for talking heads, montages, tutorials, interviews.
 ---
 
-# videoedit (pointer)
+# Video editing, color grading and subtitles
 
 This is a thin pointer. The real skill is the upstream `browser-use/video-use`
 repo, kept outside this repo so `git pull` tracks upstream directly.

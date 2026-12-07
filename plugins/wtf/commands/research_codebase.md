@@ -1,9 +1,10 @@
 ---
-description: Document codebase as-is without evaluation or recommendations
+description: >-
+  Document how the existing codebase works today. Trace files, components and data flow for an as-is repository walkthrough without proposing changes.
 model: opus
 ---
 
-# Research Codebase
+# Research the current codebase and document data flow
 
 You are tasked with conducting comprehensive research across the codebase to answer user questions by spawning parallel sub-agents and synthesizing their findings.
 

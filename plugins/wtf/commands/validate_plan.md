@@ -1,8 +1,9 @@
 ---
-description: Validate implementation against plan, verify success criteria, identify issues
+description: >-
+  Validate completed implementation against its plan. Check each acceptance criterion against the code and tests, and identify missing work.
 ---
 
-# Validate Plan
+# Verify implementation against plan acceptance criteria
 
 You are tasked with validating that an implementation plan was correctly executed, verifying all success criteria and identifying any deviations or issues.
 
