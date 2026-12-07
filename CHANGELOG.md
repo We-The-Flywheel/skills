@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.0 — mcp-server
+
+- New skill mcp-server (community contribution, PR #22): register, verify and debug MCP servers over stdio and Streamable HTTP, with handshake and tools/list probes, a failure-mode table and the registry manifest pattern.
+
 ## 0.40.1 — Skill discovery
 
 Clarified task descriptions and headings for planning, content review, architecture, design and session skills. Includes the cinematic ad and modern web guidance skills.
