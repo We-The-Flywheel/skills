@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.41.1 — mcp-server probe fixes
+
+- mcp-server: the shell probes keep the `Mcp-Session-Id` and `MCP-Protocol-Version` headers from `initialize` and send `notifications/initialized`, so stateful Streamable HTTP servers are not misreported as broken.
+- mcp-server: the registry example lists a hosted server under `remotes`; `packages` is only for runnable packages.
+
 ## 0.41.0 — mcp-server
 
 - New skill mcp-server (community contribution, PR #22): register, verify and debug MCP servers over stdio and Streamable HTTP, with handshake and tools/list probes, a failure-mode table and the registry manifest pattern.
