@@ -40,7 +40,7 @@ A post is judged against its channel, not against Instagram in general.
 
 Read [references/instagram-2026.md](references/instagram-2026.md) for sourced platform facts and evidence grades.
 
-- **Reel** when there is motion, a person, a before/after, a process or a result reveal. Reels reach more non-followers. Keep the first frame meaningful even when the post autoplays muted.
+- **Reel** when there is motion, a person, a before/after, a process or a result reveal. Reels reach more non-followers. Keep the first frame meaningful even when the post autoplays muted. For an expert explaining something, consider the one-take series format in [references/talking-head-series.md](references/talking-head-series.md).
 - **Carousel** when the value is a list, a ranking, a framework, a breakdown or a reference people will save. Carousels tend to earn more engagement per follower and more saves; unseen slides can be re-served. Add music (photo and carousel posts accept it).
 - **Photo** for a single strong image or a one-line statement with proof.
 - **Story** for follow-up, polls, links and "new post" nudges to existing followers. Stories keep followers; they rarely find new ones.
@@ -107,7 +107,7 @@ Score each item 0, 1 or 2; report the total out of 20 and the top three fixes.
 ## Step 7: measure and feed the loop
 
 - Record metrics at **24 h, 72 h and 7 d**: views, reach, share of non-followers, average watch time / completion (Reels), likes, comments, **sends** and **saves**, and follows.
-- Compute per-reach ratios (sends per reach, saves per reach) and compare with the channel's median. A post that meets the playbook's winner threshold (3x its own median when the playbook sets none) is a **winner**; note why (hook, format, topic). With fewer than about 10 posts or a zero median, compare raw counts with the account's last 10 posts instead and say the baseline is thin.
+- Compare **rates, not totals** (Mosseri's first piece of advice to creators). Divide only the engagement counts by reach: likes, sends, saves and comments per reach. Keep average watch time and completion as they are, because they are already normalized. Compare all of them with the channel's median. A post that meets the playbook's winner threshold (3x its own median when the playbook sets none) is a **winner**; note why (hook, format, topic). With fewer than about 10 posts or a zero median, compare raw counts with the account's last 10 posts instead and say the baseline is thin.
 - **Reverse from winners**: turn each winner into 3 to 5 derivatives (new hook, other format, deeper follow-up, translation, carousel recap of a Reel).
 - Write the lesson back to the channel playbook ("What worked" / "What did not"), with dates. Weekly: review all posts, keep the best two patterns, drop the worst.
 

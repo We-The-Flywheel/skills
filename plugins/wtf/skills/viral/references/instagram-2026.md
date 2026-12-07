@@ -9,6 +9,21 @@ Evidence grades: **A** = stated by Instagram / Meta or its head, Adam Mosseri, a
 - Sends are widely described as the strongest growth signal for reaching non-followers. **C** for any specific sends-per-reach threshold.
 - Recent posts get a rising share of impressions. Metricool reports about 70% of a post's views arrive in the first 3 days. **B**
 
+## Mosseri's ranking series (primary source, Sept 2026)
+
+Adam Mosseri's own reels on @mosseri: "How ranking works" parts 1, 2 and 4 (Sept 3, 9 and 24, 2026). These notes come from the on-screen captions; the audio was not reviewed. Part 3 has not been reviewed. Because these are first-hand statements, they are graded **A**, and they upgrade the matching **C** items elsewhere in this file.
+
+- **How ranking works:** Instagram predicts how likely a viewer is to like, comment, send to a friend, watch, and watch to the end. These predictions are combined into a relevancy score, and the feed is ordered by it, roughly but not strictly by time. **A**
+- **Two families of ranking:** posts from followed accounts, and recommendations (accounts the viewer does not follow). Feed, Stories and Reels each rank differently. **A**
+- **Originality:** the original creator gets more distribution than reposters. Instagram estimates whether an account made a post from its past posts and other signals. The share of impressions on original content has gone "way up". **A**
+- **Recency:** news used to surface 3 to 5 days late. Instagram cut the time it takes to understand a post and consider it for non-followers. It tracks the share of daily impressions on posts under 24 hours old, and that share has gone way up. Timely posts should go out the same day. **A**
+- **Breaking content (auditioning):** a post is shown first to some non-followers. If it beats expectations, it is shown to more people, again and again, so a small public account can reach hundreds of thousands or millions. **A**
+- **Creator advice (part 4):**
+  1. Look at rates, not totals. Of the people who saw a reel, what % liked it and what % sent it, plus the average watch time. Rates explain why one post did better than another. **A**
+  2. Keep experimenting, because what resonates changes within months. Look for the overlap between what fits your identity and goals and what resonates. Trial Reels go to non-followers only, so a test doesn't hit your profile or followers. **A**
+  3. Pick a posting frequency you can sustain. More posts mean more at-bats, but an aggressive schedule leads to burnout. **A**
+- **Format of the series itself:** see [talking-head-series.md](talking-head-series.md).
+
 ## Mosseri's five reach tips for Reels (via 60seconds.marketing, Nov 2026)
 
 Summarised from on-screen text of a 70-second explainer reel (audio not reviewed). The attribution to Mosseri rests on this one secondary source, so the tips are graded **C** here; where a feature is confirmed elsewhere, its own grade is in the sections below.
@@ -73,4 +88,5 @@ Summarised from on-screen text of a 70-second explainer reel (audio not reviewed
 - blckalpaca, Instagram algorithm 2026 (updated Oct 17, 2026): https://blckalpaca.at/en/knowledge-base/social-media/social-media-algorithms-distribution/instagram-algorithm-2026
 - iimagined, Trial Reels strategy guide (updated Oct 13, 2026): https://iimagined.ai/blog/instagram-trial-reels-strategy-guide-2026
 - eMarketer on Metricool's 2026 study: https://www.emarketer.com/content/carousels-questions-drive-instagram-engagement
+- Adam Mosseri, "How ranking works" series, parts 1, 2 and 4 (Sept 3, 9 and 24, 2026): https://www.instagram.com/reel/Dc1CcoYgZD_/ , https://www.instagram.com/reel/DdENi2fP59I/ , https://www.instagram.com/reel/DdrY25_gNvi/
 - 60seconds.marketing, "The head of Instagram's 5 tips to get more reach on your reels" (Nov 3, 2026): https://www.instagram.com/reel/DfR3YvITfGt/
