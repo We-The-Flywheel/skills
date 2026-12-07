@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.0 — viral
+
+- Added one Instagram skill for planning, reviewing and scoring posts by channel. It includes channel playbooks, Mosseri’s ranking guidance, a one-take expert Reel format and a post-performance review.
+
 ## 0.41.1 — mcp-server probe fixes
 
 - mcp-server: the shell probes keep the `Mcp-Session-Id` and `MCP-Protocol-Version` headers from `initialize` and send `notifications/initialized`, so stateful Streamable HTTP servers are not misreported as broken.
