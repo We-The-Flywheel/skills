@@ -16,8 +16,8 @@ when there is no footage worth showing. It works for faceless accounts.
 | Build | The diagram assembles in step with the voiceover: each noun appears as it is spoken (box, then arrows, then children). Nothing on screen before it is said. A visual change every 1–2 s comes from the build itself |
 | Title line | Top of frame, two lines: small black setup + large accent payoff ("How X makes / **750 ads** / out of one session"). It changes per section |
 | People | A small photo card of the subject appears only when named; the narrator never appears |
-| Captions | One or two words at a time, centered in the lower third, plain dark text, no box |
-| Hook | The result number in the first frame and first sentence, attached to a known name |
+| Captions | One or two words at a time, plain dark text, no box, in the lower third but above the bottom ~25% where platform controls sit |
+| Hook | The result number in the first frame and first sentence. Attach it to a known name when the framework is someone else's; for your own framework, lead with the result alone |
 | Body | Explain the framework in its own numbers (3 parts, 50 × 5 × 3, five sources, three levels, five formats, five CTA parts). Numbers act as signposts |
 | Add-on | "Here's what I can add on top of it": one original finding (here, checking the subject's ads in a public ad library) and one change the narrator would make. This makes it original commentary rather than a summary |
 | Close | Switch to a dark frame with a single folder/lead-magnet icon: "Comment KEYWORD and I'll send you the link." |
