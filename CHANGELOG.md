@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.43.0 — ad variant matrix and diagram explainer
+
+- cinematic-ad: new `references/ad-variant-matrix.md` (hook × meat × CTA, hooks from five sources across three awareness levels, five meat formats, five-part CTA, video page before calendar for high-ticket offers), wired into Stage 0 and a new Stage 5 variants step.
+- viral: new `references/diagram-explainer.md`, the faceless animated-diagram explainer Reel with a comment-keyword close, linked from Step 1.
+
 ## 0.42.0 — viral
 
 - Added one Instagram skill for planning, reviewing and scoring posts by channel. It includes channel playbooks, Mosseri’s ranking guidance, a one-take expert Reel format and a post-performance review.

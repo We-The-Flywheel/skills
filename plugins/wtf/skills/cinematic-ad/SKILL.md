@@ -56,6 +56,9 @@ An ad is a scene with a job. Pin the job before writing the scene:
 - How the product appears: hero prop, setting, or end card only
 - Call to action and end card copy
 - Brand constraints: colours, wardrobe, claims you may not make, mandatory legal lines
+- Paid ad or one-off? For paid ads, plan a variant matrix (many hooks × a few
+  bodies × a few CTAs) instead of one cut: see
+  [references/ad-variant-matrix.md](references/ad-variant-matrix.md)
 
 Runtime sets the shot budget. Rough guide: 15 s ≈ 4–6 shots, 30 s ≈ 8–12, 60 s ≈ 15–25.
 Dialogue shots run 3–8 s each.
@@ -155,6 +158,10 @@ Checklist before Stage 5:
 5. **Assemble.** Cut in shot order, check audio levels across shots, add music and
    the end card from the brief. Hand off to an editor or `wtf:videoedit` for the
    cut if the user wants it.
+6. **Variants (paid ads).** If Stage 0 chose a variant matrix, render hooks,
+   meats and CTAs as separate modules and export every combination with
+   traceable names. Upscale shared meats and CTAs first and winning hooks after
+   testing ([references/ad-variant-matrix.md](references/ad-variant-matrix.md)).
 
 ## Common failures
 
