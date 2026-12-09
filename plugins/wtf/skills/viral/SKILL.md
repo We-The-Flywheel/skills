@@ -40,7 +40,7 @@ A post is judged against its channel, not against Instagram in general.
 
 Read [references/instagram-2026.md](references/instagram-2026.md) for sourced platform facts and evidence grades.
 
-- **Reel** when there is motion, a person, a before/after, a process or a result reveal. Reels reach more non-followers. Keep the first frame meaningful even when the post autoplays muted. For an expert explaining something, consider the one-take series format in [references/talking-head-series.md](references/talking-head-series.md).
+- **Reel** when there is motion, a person, a before/after, a process or a result reveal. Reels reach more non-followers. Keep the first frame meaningful even when the post autoplays muted. For an expert explaining something, consider the one-take series format in [references/talking-head-series.md](references/talking-head-series.md). For a framework, system or number breakdown without footage (or a faceless account), consider the animated diagram explainer in [references/diagram-explainer.md](references/diagram-explainer.md).
 - **Carousel** when the value is a list, a ranking, a framework, a breakdown or a reference people will save. Carousels tend to earn more engagement per follower and more saves; unseen slides can be re-served. Add music (photo and carousel posts accept it).
 - **Photo** for a single strong image or a one-line statement with proof.
 - **Story** for follow-up, polls, links and "new post" nudges to existing followers. Stories keep followers; they rarely find new ones.
