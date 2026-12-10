@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.43.1 — curiosity loops
+
+- Viral adds an optional question-and-answer structure for narrative Reels.
+
 ## 0.43.0 — ad variant matrix and diagram explainer
 
 - cinematic-ad: new `references/ad-variant-matrix.md` (hook × meat × CTA, hooks from five sources across three awareness levels, five meat formats, five-part CTA, video page before calendar for high-ticket offers), wired into Stage 0 and a new Stage 5 variants step.
