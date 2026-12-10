@@ -43,6 +43,7 @@ That's it. The skills are now available, namespaced under `wtf:`:
 - `wtf:sop`
 - `wtf:lavish`
 - `wtf:screamingfrog-check`
+- `wtf:broken-links`
 - `wtf:video-analyze`
 - `wtf:videoedit`
 - `wtf:cinematic-ad`
@@ -66,7 +67,7 @@ cd skills
 ```
 
 `install.sh` copies each skill into `~/.claude/skills/` with a `wtf-` prefix
-(`wtf-humanizer`, `wtf-multillm`, `wtf-visual-qa`, `wtf-premortem`, `wtf-wrapup`, `wtf-idiocycheck`, `wtf-release-gate`, `wtf-content-gate`, `wtf-og-meta-check`, `wtf-moodboard`, `wtf-websitegrounding`, `wtf-grilling`, `wtf-skill-test`, `wtf-verify-claim`, `wtf-review-feedback`, `wtf-knowledgepanel`, `wtf-axi`, `wtf-debug`, `wtf-memory-consolidate`, `wtf-sop`, `wtf-lavish`, `wtf-screamingfrog-check`, `wtf-video-analyze`, `wtf-videoedit`, `wtf-cinematic-ad`, `wtf-mcp-server`, `wtf-viral`) so they never clash
+(`wtf-humanizer`, `wtf-multillm`, `wtf-visual-qa`, `wtf-premortem`, `wtf-wrapup`, `wtf-idiocycheck`, `wtf-release-gate`, `wtf-content-gate`, `wtf-og-meta-check`, `wtf-moodboard`, `wtf-websitegrounding`, `wtf-grilling`, `wtf-skill-test`, `wtf-verify-claim`, `wtf-review-feedback`, `wtf-knowledgepanel`, `wtf-axi`, `wtf-debug`, `wtf-memory-consolidate`, `wtf-sop`, `wtf-lavish`, `wtf-screamingfrog-check`, `wtf-broken-links`, `wtf-video-analyze`, `wtf-videoedit`, `wtf-cinematic-ad`, `wtf-mcp-server`, `wtf-viral`) so they never clash
 with same-named skills you may already have. Re-running it skips anything already
 installed.
 Existing aliases are refreshed with a backup under `~/.claude/skills-disabled`;
@@ -108,6 +109,7 @@ flat under `plugins/wtf/skills/` — the categories below are organizational, no
 | Content | **sop** | Creates, edits, or reviews Standard Operating Procedures with one consistent structure (phases, verification, rollback) across projects. | None |
 | Productivity | **lavish** | Turns a plan, comparison, diagram, table, diff, or report into a rich, annotatable HTML artifact opened in the browser via the `lavish-axi` CLI, so a human can mark it up and send feedback back to the agent. | Node.js (`npx`) |
 | QA | **screamingfrog-check** | Headless Screaming Frog crawl for SEO and technical issues, extended with the checks SF's default exports miss (structured data, OG/Twitter tags, robots/sitemap health, accessibility, performance) and a prioritized fix plan. | Screaming Frog SEO Spider CLI |
+| QA | **broken-links** | Find broken links in local website files or a public page. Full-site mode uses the Ahrefs site-audit MCP. | Ahrefs site-audit MCP for full-site mode |
 | Media | **video-analyze** | Analyzes video files without loading binary data into context: metadata (ffprobe), transcription (mlx-whisper), scene detection (PySceneDetect), and visual description of key frames (Ollama/LLaVA). | ffmpeg, ollama; `setup.sh` for the rest |
 | Media | **videoedit** | Thin pointer to the upstream [browser-use/video-use](https://github.com/browser-use/video-use) skill for conversational video editing: transcribe, cut, color grade, overlay animations, burn subtitles. | Clones the upstream repo on first use |
 | Media | **cinematic-ad** | Five-stage pipeline for AI video ads and dialogue scenes that stay consistent across shots: brief and character profiles, shot list with recurring props, character sheets, location plates and voice prompts, 3D previs with camera blocking (180-degree rule), then draft-tier generation in small batches with upscaling of approved takes only. Includes an anti-robotic acting pass (micro-pauses, emphasis, secondary activities), a scene-bible template, nine ready-to-fill prompt templates and a hook × meat × CTA variant matrix for paid ads. Tool-agnostic. | Image, voice, 3D previs and video generation tools of your choice |
