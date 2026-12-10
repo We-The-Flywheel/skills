@@ -90,3 +90,4 @@ Summarised from on-screen text of a 70-second explainer reel (audio not reviewed
 - eMarketer on Metricool's 2026 study: https://www.emarketer.com/content/carousels-questions-drive-instagram-engagement
 - Adam Mosseri, "How ranking works" series, parts 1, 2 and 4 (Sept 3, 9 and 24, 2026): https://www.instagram.com/reel/Dc1CcoYgZD_/ , https://www.instagram.com/reel/DdENi2fP59I/ , https://www.instagram.com/reel/DdrY25_gNvi/
 - 60seconds.marketing, "The head of Instagram's 5 tips to get more reach on your reels" (Nov 3, 2026): https://www.instagram.com/reel/DfR3YvITfGt/
+- seo.bros, "how to keep retention" (open and close loops; transcribed 2026-12-10, whisper, 92% confidence; practitioner claim, grade C): https://www.instagram.com/reel/DgwBNw0RkcV/

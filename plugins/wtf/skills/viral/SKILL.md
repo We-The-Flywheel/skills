@@ -57,6 +57,8 @@ The first frame or slide must give a reason to keep watching or to swipe.
 
 Hook patterns that fit most channels: result first ("I cut X by Y"), counter-intuitive claim with proof, numbered list ("5 ...") with the payoff visible, "what nobody shows you", direct question to a specific person ("Running your first marathon?"), myth vs reality.
 
+**Open and close loops (retention):** keep a Reel watched by chaining questions. Each line answers the last question and raises the next, so the viewer never reaches a natural exit. Example from the source reel: "my brother went missing for two days" -> "we found his car at the airport" -> "he bought a one-way ticket to Vegas" -> "he flew there to marry a girl that week". Write the script as a list of questions, then give each line one answer plus one new question; end with the final answer, not a trailing question. One person's account of why retention works (grade C), so test it as a Trial Reel. Source: [references/instagram-2026.md](references/instagram-2026.md).
+
 ## Step 3: build the body
 
 - **Reels:** one idea, trim every pause, a visual change every 1 to 3 seconds for edited formats, captions burned in or auto-captions on (about half of viewers watch muted), keep under 3 minutes (longer Reels are not recommended to non-followers), loopable end. Use original footage or your own edit; no other platform's watermark.
