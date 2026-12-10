@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.44.0 - Broken Links Auditor
+
+Adds Akii’s MIT-licensed link audit skill with fixes to the shell examples for local extraction and parallel URL checks. Full-site mode requires the Ahrefs site-audit MCP.
+
 ## 0.43.1 — curiosity loops
 
 - Viral adds an optional question-and-answer structure for narrative Reels.
